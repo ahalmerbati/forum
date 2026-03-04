@@ -5,13 +5,13 @@ import (
 	"strconv"
 )
 
-// GetPort takes os.Args[1:] and returns the port number as a string. 
+// GetPort takes os.Args[1:] and returns the port number as a string.
 // It returns an error if the length of arguments is invalid.
 func GetPort(args []string) (string, error) {
 	var port string
 	switch {
 	case len(args) > 1:
-		return "", fmt.Errorf("\nERROR: invalid length of arguments")
+		return "", fmt.Errorf("invalid length of arguments")
 
 	case len(args) == 1:
 		var err error
@@ -30,11 +30,11 @@ func GetPort(args []string) (string, error) {
 func checkPort(port string) (string, error) {
 	portNum, err := strconv.Atoi(port)
 	if err != nil {
-		return "", fmt.Errorf("\nERROR: port number cannot be non-numeric")
+		return "", fmt.Errorf("port number cannot be non-numeric")
 	}
 
 	if portNum < 1024 || portNum > 65535 {
-		return "", fmt.Errorf("\nERROR: chosen port number has to between 1024 and 65535")
+		return "", fmt.Errorf("chosen port number has to between 1024 and 65535")
 	}
 
 	port = fmt.Sprintf(":%s", port)
