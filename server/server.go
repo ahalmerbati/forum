@@ -6,11 +6,11 @@ import (
 	"net/http"
 )
 
-// StartServer starts the HTTP server on the given port
-// It returns an error if the server fails to listen to the port and couldn't serve the request
+// StartServer configures the routes and begins listening for HTTP requests on the port
+// It blocks until the server is shut down or an error occurs
 func StartServer(port string) error {
 	http.HandleFunc("/", handlers.HomeHandler)
-	fmt.Println("Server starting on http://localhost" + port)
+	fmt.Printf("Server starting on http://localhost%s\n", port)
 
 	return http.ListenAndServe(port, nil)
 }

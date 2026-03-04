@@ -7,8 +7,8 @@ import (
 	_ "github.com/mattn/go-sqlite3"
 )
 
-// OpenConnection establishes a connection with the database and returns it
-// It returns an error if the database could not be opened or if it could not be pinged
+// OpenConnection opens the SQLite database file and verifies the connection
+// It enables foreign key support and returns an error if the initialization fails
 func OpenConnection() (*sql.DB, error) {
 	db, err := sql.Open("sqlite3", "./database")
 	if err != nil {
@@ -18,6 +18,11 @@ func OpenConnection() (*sql.DB, error) {
 	err = db.Ping()
 	if err != nil {
 		return nil, fmt.Errorf("failed to ping database: %v", err)
+	}
+
+	_, err = db.Exec(`PRAGMA foreign_keys = ON;`)
+	if err != nil {
+		return nil, fmt.Errorf("failed enabling foreign key constraints: %v", err)
 	}
 	return db, nil
 }

@@ -5,36 +5,30 @@ import (
 	"strconv"
 )
 
-// GetPort takes os.Args[1:] and returns the port number as a string.
-// It returns an error if the length of arguments is invalid.
+// GetPort parses a slice of arguments to determine the server port.
+// It defaults to ":8080" if no arguments are provided
 func GetPort(args []string) (string, error) {
-	var port string
-	switch {
-	case len(args) > 1:
+	if len(args) > 1 {
 		return "", fmt.Errorf("invalid length of arguments")
-
-	case len(args) == 1:
-		var err error
-		port, err = checkPort(args[0])
-		if err != nil {
-			return "", err
-		}
-	default:
-		port = ":8080"
 	}
-	return port, nil
+	if len(args) == 0 {
+		return ":8080", nil
+	}
+
+	return checkPort(args[0])
 }
 
-// checkPort takes the port number and returns the validated port number as a string.
-// It returns an error if the port number is non-numeric or not within the range 1024-65535.
+// checkPort validates that the port is a number within a restricted range
 func checkPort(port string) (string, error) {
 	portNum, err := strconv.Atoi(port)
 	if err != nil {
-		return "", fmt.Errorf("port number cannot be non-numeric")
+		return "", fmt.Errorf("invalid port %q: must be a number", port)
 	}
 
+	// Ports 0-1023 are system reserved
+	// Ports 1024 - 49151 are registered ports for use
 	if portNum < 1024 || portNum > 65535 {
-		return "", fmt.Errorf("chosen port number has to between 1024 and 65535")
+		return "", fmt.Errorf("port %d out of range: must be between 1024-65535", portNum)
 	}
 
 	port = fmt.Sprintf(":%s", port)
