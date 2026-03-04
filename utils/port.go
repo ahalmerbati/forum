@@ -25,8 +25,6 @@ func checkPort(port string) (string, error) {
 		return "", fmt.Errorf("invalid port %q: must be a number", port)
 	}
 
-	// Ports 0-1023 are system reserved
-	// Ports 1024 - 49151 are registered ports for use
 	if portNum < 1024 || portNum > 65535 {
 		return "", fmt.Errorf("port %d out of range: must be between 1024-65535", portNum)
 	}
