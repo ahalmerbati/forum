@@ -1,6 +1,7 @@
 package main
 
 import (
+	"forum/database"
 	"forum/server"
 	"forum/utils"
 	"log"
@@ -10,6 +11,17 @@ import (
 func main() {
 	args := os.Args[1:]
 	port, err := utils.GetPort(args)
+	if err != nil {
+		log.Fatal(err)
+	}
+
+	db, err := database.OpenConnection()
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer db.Close()
+
+	err = database.InitSchema(db)
 	if err != nil {
 		log.Fatal(err)
 	}

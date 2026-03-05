@@ -5,7 +5,7 @@ import (
 	"fmt"
 )
 
-// InitSchema executes a series of query statements to ensure the database structure is present. 
+// InitSchema executes a series of query statements to ensure the database structure is present.
 // It uses 'IF NOT EXISTS' to allow safe re-runs during application startup.
 func InitSchema(db *sql.DB) error {
 	queries := []string{
@@ -83,6 +83,5 @@ FOREIGN KEY (category_id) REFERENCES categories(id)
 			return fmt.Errorf("failed to create table: %v", err)
 		}
 	}
-
 	return nil
 }
