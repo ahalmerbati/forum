@@ -1,0 +1,62 @@
+package utils
+
+import (
+	"fmt"
+	"net/mail"
+)
+
+// ValidateUsername ensures the username is between 4-20 characters 
+// and contains only alphanumeric ASCII characters
+func ValidateUsername(username string) error {
+	if len(username) < 4 || len(username) > 20 {
+		return fmt.Errorf("length of username must be between 4 and 20 characters")
+	}
+
+	for i := 0; i < len(username); i++ {
+		char := username[i]
+
+		if !((char >= 'a' && char <= 'z') || (char >= 'A' && char <= 'Z') || (char >= '0' && char <= '9')) {
+			return fmt.Errorf("username can only contain alphanumeric ASCII characters")
+		}
+	}
+	return nil
+}
+
+// ValidateEmail ensures the email is a valid RFC 5322 address
+// with no display name (e.g. "Johnny Lawerence <john@example.com> is rejected")
+func ValidateEmail(email string) error {
+	address, err := mail.ParseAddress(email)
+	if err != nil {
+		return fmt.Errorf("invalid email format")
+	}
+
+	if address.Address != email {
+		return fmt.Errorf("email must not contain a display name or extra characters")
+	}
+	return nil
+}
+
+// ValidatePassword ensures the password is between 8-20 printable ASCII characters
+// and contains at least one special character
+func ValidatePassword(password string) error {
+	if len(password) < 8 || len(password) > 20 {
+		return fmt.Errorf("password length must be between 8 and 20 characters")
+	}
+	hasSpecial := false
+
+	for i := 0; i < len(password); i++ {
+		char := password[i]
+		if char < 32 || char > 126 {
+			return fmt.Errorf("password can only contain printable ASCII characters")
+		}
+
+		if !((char >= 'a' && char <= 'z') || (char >= 'A' && char <= 'Z') || (char >= '0' && char <= '9')) {
+			hasSpecial = true
+		}
+	}
+
+	if !hasSpecial {
+		return fmt.Errorf("password must contain at least one special character")
+	}
+	return nil
+}
