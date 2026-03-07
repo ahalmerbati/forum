@@ -9,6 +9,7 @@ import (
 // RegisterRoutes binds all HTTP routes to their respective handlers
 func RegisterRoutes(db *sql.DB) {
 	http.HandleFunc("/", handlers.HomeHandler)
-	env := handlers.Env{Database: db}
-	http.HandleFunc("/register", env.RegisterHandler)
+	handler := handlers.Env{Database: db}
+	http.HandleFunc("/register", handler.RegisterHandler)
+	http.HandleFunc("/login", handler.LoginHandler)
 }

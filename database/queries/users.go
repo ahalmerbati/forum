@@ -3,6 +3,7 @@ package queries
 import (
 	"database/sql"
 	"fmt"
+	"forum/database/models"
 
 	"golang.org/x/crypto/bcrypt"
 )
@@ -14,9 +15,21 @@ func AddUser(username, email, password string, db *sql.DB) error {
 	if err != nil {
 		return fmt.Errorf("could not hash password: %v", err)
 	}
-	_, err = db.Exec(`INSERT INTO users (username, email, password_hash) VALUES(?, ?, ?)`, username, email, hashedPassword)
+	_, err = db.Exec(`INSERT INTO users(username, email, password_hash) VALUES(?, ?, ?)`, username, email, hashedPassword)
 	if err != nil {
 		return fmt.Errorf("could not execute INSERT user statement: %v", err)
 	}
 	return nil
+}
+
+// GetUserByEmail retrieves a user from the database by their email address.
+// It returns an error if no matching user is found or the query fails.
+func GetUserByEmail(email string, db *sql.DB) (*models.User, error) {
+	row := db.QueryRow(`SELECT * FROM users WHERE email = ?`, email)
+	user := &models.User{}
+	err := row.Scan(&user.ID, &user.Username, &user.Email, &user.PasswordHash)
+	if err != nil {
+		return nil, fmt.Errorf("could not execute SELECT user by email statement: %v", err)
+	}
+	return user, nil
 }
