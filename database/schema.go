@@ -14,7 +14,7 @@ func InitSchema(db *sql.DB) error {
 id INTEGER PRIMARY KEY AUTOINCREMENT,
 username TEXT UNIQUE,
 email TEXT UNIQUE,
-password TEXT
+password_hash TEXT
 );`,
 		// sessions table
 		`CREATE TABLE IF NOT EXISTS sessions (

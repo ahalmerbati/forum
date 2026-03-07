@@ -26,6 +26,8 @@ func main() {
 		log.Fatal(err)
 	}
 
+	server.RegisterRoutes(db)
+
 	err = server.StartServer(port)
 	if err != nil {
 		log.Fatal(err)
