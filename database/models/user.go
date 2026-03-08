@@ -1,8 +1,8 @@
 package models
 
 type User struct {
-	ID int
-	Username string
-	Email string
-	PasswordHash string  
+	ID           int
+	Username     string
+	Email        string
+	PasswordHash string
 }

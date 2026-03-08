@@ -47,12 +47,13 @@ func (e Env) LoginHandler(w http.ResponseWriter, r *http.Request) {
 			http.Error(w, err.Error(), http.StatusBadRequest)
 			return
 		}
-		cookie := &http.Cookie{Name: "session", Value: session.Cookie, Expires: session.ExpiresAt}
+		cookie := &http.Cookie{Name: "forum_session", Value: session.Cookie, Expires: session.ExpiresAt}
 		http.SetCookie(w, cookie)
 
 		http.Redirect(w, r, "/", http.StatusSeeOther)
 	default:
 		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
+		return
 	}
 
 }

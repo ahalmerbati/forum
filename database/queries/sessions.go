@@ -16,6 +16,20 @@ func CreateSession(userID int, cookie string, db *sql.DB) (*models.Session, erro
 	if err != nil {
 		return nil, fmt.Errorf("could not execute INSERT statement into sessions: %v", err)
 	}
-	
+
 	return session, nil
+}
+
+// GetUserIDFromSession retrieves the user ID associated with the given cookie.
+// It returns an error if no matching session is found or the query fails
+func GetUserIDFromSession(cookie string, db *sql.DB) (int, error) {
+	row := db.QueryRow(`SELECT user_id FROM sessions WHERE cookie = ?`, cookie)
+
+	var userID int
+	err := row.Scan(&userID)
+	if err != nil {
+		return 0, fmt.Errorf("could not find the session with the given cookie: %v", err)
+	}
+
+	return userID, nil
 }

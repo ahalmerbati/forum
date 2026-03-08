@@ -4,6 +4,7 @@ import (
 	"database/sql"
 	"fmt"
 	"forum/database/models"
+	"strings"
 
 	"golang.org/x/crypto/bcrypt"
 )
@@ -17,7 +18,13 @@ func AddUser(username, email, password string, db *sql.DB) error {
 	}
 	_, err = db.Exec(`INSERT INTO users(username, email, password_hash) VALUES(?, ?, ?)`, username, email, hashedPassword)
 	if err != nil {
-		return fmt.Errorf("could not execute INSERT user statement: %v", err)
+		if strings.Contains(err.Error(), "UNIQUE") && strings.Contains(err.Error(), "users.email") {
+			return fmt.Errorf("this email is already being used. please try another email.")
+		}
+		if strings.Contains(err.Error(), "UNIQUE") && strings.Contains(err.Error(), "users.username") {
+			return fmt.Errorf("this username is already being used. please try another username.")
+		}
+		return fmt.Errorf("error inserting user into the database")
 	}
 	return nil
 }
