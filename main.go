@@ -1,9 +1,11 @@
 package main
 
 import (
-	"forum/database"
-	"forum/server"
-	"forum/utils"
+	"forum/internal/handlers"
+	"forum/internal/database"
+	"forum/internal/models"
+	"forum/internal/server"
+	"forum/internal/utils"
 	"log"
 	"os"
 )
@@ -26,9 +28,15 @@ func main() {
 		log.Fatal(err)
 	}
 
-	server.RegisterRoutes(db)
+	dbModel := &models.Database{
+		Connection: db,
+	}
 
-	err = server.StartServer(port)
+	handler := handlers.Env {
+		DB: dbModel,
+	}
+
+	err = server.StartServer(handler, port)
 	if err != nil {
 		log.Fatal(err)
 	}

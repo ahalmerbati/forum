@@ -3,10 +3,11 @@ package utils
 import (
 	"fmt"
 	"net/mail"
+	"strings"
 )
 
-// ValidateUsername ensures the username is between 4-20 characters 
-// and contains only alphanumeric ASCII characters
+// ValidateUsername ensures the username is between 4-20 characters
+// and contains only printable ASCII characters
 func ValidateUsername(username string) error {
 	if len(username) < 4 || len(username) > 20 {
 		return fmt.Errorf("length of username must be between 4 and 20 characters")
@@ -14,9 +15,8 @@ func ValidateUsername(username string) error {
 
 	for i := 0; i < len(username); i++ {
 		char := username[i]
-
-		if !((char >= 'a' && char <= 'z') || (char >= 'A' && char <= 'Z') || (char >= '0' && char <= '9')) {
-			return fmt.Errorf("username can only contain alphanumeric ASCII characters")
+		if char < 32 || char > 126 {
+			return fmt.Errorf("username can only contain printable ASCII characters")
 		}
 	}
 	return nil
@@ -57,6 +57,24 @@ func ValidatePassword(password string) error {
 
 	if !hasSpecial {
 		return fmt.Errorf("password must contain at least one special character")
+	}
+	return nil
+}
+
+// ValidatePost ensures that the post is not empty and must contain both a title and content
+func ValidatePost(title, content string) error {
+	t := strings.TrimSpace(title)
+	c := strings.TrimSpace(content)
+	if len(t) == 0 || len(c) == 0 {
+		return fmt.Errorf("the post must have both a title and content to display")
+	}
+
+	if len(t) > 40 {
+		return fmt.Errorf("title length is %d: title cannot exceed 40 characters", len(t))
+	}
+
+	if len(c) > 500 {
+		return fmt.Errorf("content length is %d: content cannot exceed 500 characters", len(c))
 	}
 	return nil
 }

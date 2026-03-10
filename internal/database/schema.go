@@ -12,17 +12,17 @@ func InitSchema(db *sql.DB) error {
 		// users table
 		`CREATE TABLE IF NOT EXISTS users (
 id INTEGER PRIMARY KEY AUTOINCREMENT,
-username TEXT UNIQUE,
-email TEXT UNIQUE,
-password_hash TEXT
+username TEXT NOT NULL UNIQUE,
+email TEXT NOT NULL UNIQUE,
+password_hash TEXT NOT NULL
 );`,
 		// sessions table
 		`CREATE TABLE IF NOT EXISTS sessions (
 id INTEGER PRIMARY KEY AUTOINCREMENT,
-cookie TEXT,
-expires_at DATETIME,
-user_id INTEGER,
-FOREIGN KEY (user_id) REFERENCES users(id)
+cookie TEXT NOT NULL UNIQUE,
+expires_at DATETIME NOT NULL,
+user_id INTEGER NOT NULL,
+FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );`,
 		// posts table
 		`CREATE TABLE IF NOT EXISTS posts (
@@ -41,17 +41,18 @@ created_at DATETIME,
 user_id INTEGER,
 post_id INTEGER,
 FOREIGN KEY (user_id) REFERENCES users(id),
-FOREIGN KEY (post_id) REFERENCES posts(id)
+FOREIGN KEY (post_id) REFERENCES posts(id) ON DELETE CASCADE
 );`,
 		// post_likes table
 		`CREATE TABLE IF NOT EXISTS posts_likes (
 id INTEGER PRIMARY KEY AUTOINCREMENT,
-value INTEGER,
+value INTEGER NOT NULL,
 created_at DATETIME,
-user_id INTEGER,
-post_id INTEGER,
+user_id INTEGER NOT NULL,
+post_id INTEGER NOT NULL,
+UNIQUE(user_id, post_id),
 FOREIGN KEY (user_id) REFERENCES users(id),
-FOREIGN KEY (post_id) REFERENCES posts(id)
+FOREIGN KEY (post_id) REFERENCES posts(id) ON DELETE CASCADE
 );`,
 		// comments_likes table
 		`CREATE TABLE IF NOT EXISTS comments_likes (
@@ -73,7 +74,7 @@ category_type TEXT
 post_id INTEGER,
 category_id INTEGER,
 FOREIGN KEY (post_id) REFERENCES posts(id),
-FOREIGN KEY (category_id) REFERENCES categories(id)
+FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE CASCADE
 );`,
 	}
 
