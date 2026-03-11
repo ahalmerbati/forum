@@ -52,7 +52,7 @@ func (e Env) PostHandler(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 
-		_, err = e.DB.CreatePost(title, content, userID)
+		err = e.DB.CreatePost(title, content, userID)
 		if err != nil {
 			utils.RenderErrorTemplate(w, 500)
 			return
