@@ -13,6 +13,7 @@ func RegisterRoutes(env handlers.Env) *http.ServeMux {
 	mux.HandleFunc("/login", env.LoginHandler)
 	mux.HandleFunc("/logout", env.LogoutHandler)
 	mux.HandleFunc("/post", env.PostHandler)
+	mux.HandleFunc("/post/", env.ViewPostHandler)
 
 	return mux
 }

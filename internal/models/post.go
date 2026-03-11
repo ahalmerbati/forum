@@ -1,6 +1,8 @@
 package models
 
 import (
+	"database/sql"
+	"errors"
 	"fmt"
 	"time"
 )
@@ -51,4 +53,22 @@ func (db *Database) GetPosts() ([]*Post, error) {
 	}
 
 	return posts, nil
+}
+
+// GetPostById retrieves a post from the database by their id.
+// It returns nil, nil if no matching post is found
+func (db *Database) GetPostByID(postID int) (*Post, error) {
+	row := db.Connection.QueryRow(`SELECT id, title, content, created_at, user_id FROM posts WHERE id = ?`, postID)
+
+	post := &Post{}
+
+	err := row.Scan(&post.ID, &post.Title, &post.Content, &post.CreatedAt, &post.UserID)
+	if err != nil {
+		if errors.Is(err, sql.ErrNoRows) {
+			return nil, nil
+		}
+		return nil, fmt.Errorf("database error: %v", err)
+	}
+
+	return post, nil
 }

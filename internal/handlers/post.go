@@ -4,6 +4,8 @@ import (
 	"forum/internal/models"
 	"forum/internal/utils"
 	"net/http"
+	"strconv"
+	"strings"
 )
 
 func (e Env) PostHandler(w http.ResponseWriter, r *http.Request) {
@@ -26,7 +28,7 @@ func (e Env) PostHandler(w http.ResponseWriter, r *http.Request) {
 		view.LoggedIn = true
 
 		// Render post creation form
-		utils.RenderTemplate(w, "post.html", view)
+		utils.RenderTemplate(w, "new-post.html", view)
 
 	case http.MethodPost:
 		// Identity Verification
@@ -63,4 +65,64 @@ func (e Env) PostHandler(w http.ResponseWriter, r *http.Request) {
 	default:
 		utils.RenderErrorTemplate(w, 405)
 	}
+}
+
+func (e Env) ViewPostHandler(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		utils.RenderErrorTemplate(w, 405)
+		return
+	}
+
+	idString, found := strings.CutPrefix(r.URL.Path, "/post/")
+	if !found {
+		utils.RenderErrorTemplate(w, 404)
+		return
+	}
+
+	id, err := strconv.Atoi(idString)
+	if err != nil {
+		utils.RenderErrorTemplate(w, 400)
+		return
+	}
+
+	post, err := e.DB.GetPostByID(id)
+	if post == nil {
+		utils.RenderErrorTemplate(w, 404)
+		return
+	}
+	if err != nil {
+		utils.RenderErrorTemplate(w, 500)
+		return
+	}
+
+	view := models.PostView{}
+	view.Post = post
+	cookie, err := r.Cookie("forum_session")
+	if err == nil {
+		userID, _ := e.DB.GetUserIDFromSession(cookie.Value)
+		if userID > 0 {
+			view.LoggedIn = true
+		}
+	}
+	comments, err := e.DB.GetCommentsByPostID(id)
+	if err != nil {
+		utils.RenderErrorTemplate(w, 500)
+		return
+	}
+	for _, comment := range comments {
+		commentView := &models.CommentView{
+			Content:   comment.Content,
+			CreatedAt: comment.CreatedAt,
+		}
+
+		commentView.Username, err = e.DB.GetUsernameByID(comment.UserID)
+		if err != nil {
+			utils.RenderErrorTemplate(w, 500)
+			return
+		}
+
+		view.Comments = append(view.Comments, commentView)
+	}
+
+	utils.RenderTemplate(w, "post.html", view)
 }

@@ -3,24 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Create A Post</title>
+    <title>Post Page</title>
 </head>
 <body>
-    {{if .LoggedIn}}
-    <form action="/logout" method="POST">
-        <button type="submit">Logout</button>
-    </form>   
+    <h3>{{.Post.Title}}</h3>
+    <p>{{.Post.Content}}</p>
+
+    {{range .Comments}}
+    <p>{{.Username}}{{.CreatedAt}}</p>
+    <p>{{.Content}}</p>
     {{end}}
 
-    <form action="/post" method="POST">
-        
-        <label for="title">Title</label>
-        <input type="text" id="title" name="title"><br>
 
-        <label for="content">Content</label>
-        <input type="content" id="content" name="content"><br>
-
-        <br><button type="submit">Submit Post</button>
-    </form>
 </body>
 </html>

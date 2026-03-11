@@ -62,3 +62,18 @@ func (db *Database) GetUserByEmail(email string) (*User, error) {
 	}
 	return user, nil
 }
+
+func (db *Database) GetUsernameByID(id int) (string, error) {
+	row := db.Connection.QueryRow(`SELECT username FROM users WHERE id = ?`, id)
+
+	var username string
+	err := row.Scan(&username)
+	if err != nil {
+		if errors.Is(err, sql.ErrNoRows) {
+			return "", nil 
+		}
+		return "", fmt.Errorf("database error: %v", err)
+	}
+
+	return username, nil
+}
