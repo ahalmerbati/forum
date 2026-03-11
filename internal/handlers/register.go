@@ -2,7 +2,6 @@ package handlers
 
 import (
 	"forum/internal/utils"
-	"html/template"
 	"net/http"
 	"strings"
 )
@@ -22,13 +21,7 @@ func (e Env) RegisterHandler(w http.ResponseWriter, r *http.Request) {
 		}
 
 		// Render registration page
-		t, err := template.ParseFiles("./templates/register.html")
-		if err != nil {
-			http.Error(w, "Internal server error", http.StatusInternalServerError)
-			return
-		}
-
-		t.Execute(w, nil)
+		utils.RenderTemplate(w, "register.html", nil)
 
 	case http.MethodPost:
 		// Input Parsing
@@ -39,24 +32,24 @@ func (e Env) RegisterHandler(w http.ResponseWriter, r *http.Request) {
 
 		// Validation
 		if password != confirmPassword {
-			http.Error(w, "Passwords do not match", http.StatusBadRequest)
+			utils.RenderErrorTemplate(w, 400)
 			return
 		}
 
 		err := utils.ValidateUsername(username)
 		if err != nil {
-			http.Error(w, err.Error(), http.StatusBadRequest)
+			utils.RenderErrorTemplate(w, 400)
 			return
 		}
 		err = utils.ValidateEmail(email)
 		if err != nil {
-			http.Error(w, err.Error(), http.StatusBadRequest)
+			utils.RenderErrorTemplate(w, 400)
 			return
 		}
 
 		err = utils.ValidatePassword(password)
 		if err != nil {
-			http.Error(w, err.Error(), http.StatusBadRequest)
+			utils.RenderErrorTemplate(w, 400)
 			return
 		}
 
@@ -64,16 +57,16 @@ func (e Env) RegisterHandler(w http.ResponseWriter, r *http.Request) {
 		err = e.DB.CreateUser(username, email, password)
 		if err != nil {
 			if strings.HasPrefix(err.Error(), "server error") {
-				http.Error(w, "Internal server error", http.StatusInternalServerError)
+				utils.RenderErrorTemplate(w, 500)
 				return
 			}
-			http.Error(w, err.Error(), http.StatusBadRequest)
+			utils.RenderErrorTemplate(w, 400)
 			return
 		}
 
 		http.Redirect(w, r, "/login", http.StatusSeeOther)
 
 	default:
-		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
+		utils.RenderErrorTemplate(w, 405)
 	}
 }

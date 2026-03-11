@@ -1,8 +1,8 @@
 package handlers
 
 import (
+	"forum/internal/models"
 	"forum/internal/utils"
-	"html/template"
 	"net/http"
 )
 
@@ -22,26 +22,23 @@ func (e Env) PostHandler(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 
-		// Render post creation form
-		t, err := template.ParseFiles("./templates/post.html")
-		if err != nil {
-			http.Error(w, "Internal server error", http.StatusInternalServerError)
-			return
-		}
+		view := models.PostView{}
+		view.LoggedIn = true
 
-		t.Execute(w, nil)
+		// Render post creation form
+		utils.RenderTemplate(w, "post.html", view)
 
 	case http.MethodPost:
 		// Identity Verification
 		cookie, err := r.Cookie("forum_session")
 		if err != nil {
-			http.Error(w, "Unauthorized", http.StatusUnauthorized)
+			utils.RenderErrorTemplate(w, 401)
 			return
 		}
 
 		userID, err := e.DB.GetUserIDFromSession(cookie.Value)
 		if err != nil || userID <= 0 {
-			http.Error(w, "Invalid session", http.StatusUnauthorized)
+			utils.RenderErrorTemplate(w, 401)
 			return
 		}
 
@@ -51,19 +48,19 @@ func (e Env) PostHandler(w http.ResponseWriter, r *http.Request) {
 
 		err = utils.ValidatePost(title, content)
 		if err != nil {
-			http.Error(w, err.Error(), http.StatusBadRequest)
+			utils.RenderErrorTemplate(w, 400)
 			return
 		}
 
 		_, err = e.DB.CreatePost(title, content, userID)
 		if err != nil {
-			http.Error(w, "Failed to save post", http.StatusInternalServerError)
+			utils.RenderErrorTemplate(w, 500)
 			return
 		}
 
 		http.Redirect(w, r, "/", http.StatusSeeOther)
 
 	default:
-		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
+		utils.RenderErrorTemplate(w, 405)
 	}
 }

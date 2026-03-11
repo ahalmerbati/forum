@@ -58,3 +58,14 @@ func (db *Database) GetUserIDFromSession(cookie string) (int, error) {
 
 	return userID, nil
 }
+
+// DeleteSession removes the session associated with the given cookie from the database.
+func (db *Database) DeleteSession(cookie string) error {
+	_, err := db.Connection.Exec(`DELETE FROM sessions WHERE cookie = ?`, cookie)
+
+	if err != nil {
+		return fmt.Errorf("failed to delete session: %v", err)
+	}
+
+	return nil
+}

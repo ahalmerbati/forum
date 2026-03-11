@@ -11,10 +11,17 @@
     <p>{{.Content}}</p>
     {{end}}
 
+    {{if .LoggedIn}}
+    <form action="/logout" method="POST">
+        <button type="submit">Logout</button>
+    </form>
+    {{end}}
 
     <nav>
         {{if .LoggedIn}}
         <a href="/post">Create a Post</a>
+        {{else}}
+        <a href="/login">Login</a>
         {{end}}
     </nav>
 </body>

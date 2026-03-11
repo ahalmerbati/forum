@@ -2,7 +2,6 @@ package handlers
 
 import (
 	"forum/internal/utils"
-	"html/template"
 	"net/http"
 
 	"golang.org/x/crypto/bcrypt"
@@ -24,13 +23,7 @@ func (e Env) LoginHandler(w http.ResponseWriter, r *http.Request) {
 		}
 
 		// Render login page
-		t, err := template.ParseFiles("./templates/login.html")
-		if err != nil {
-			http.Error(w, "Internal server error", http.StatusInternalServerError)
-			return
-		}
-
-		t.Execute(w, nil)
+		utils.RenderTemplate(w, "login.html", nil)
 
 	case http.MethodPost:
 		// Input parsing
@@ -39,25 +32,26 @@ func (e Env) LoginHandler(w http.ResponseWriter, r *http.Request) {
 
 		// Identity verification
 		user, err := e.DB.GetUserByEmail(email)
-		if err != nil {
-			http.Error(w, "Invalid email or password", http.StatusUnauthorized)
+		if user == nil || err != nil {
+			utils.RenderErrorTemplate(w, 401)
 			return
 		}
+
 		if bcrypt.CompareHashAndPassword([]byte(user.PasswordHash), []byte(password)) != nil {
-			http.Error(w, "Invalid email or password", http.StatusUnauthorized)
+			utils.RenderErrorTemplate(w, 401)
 			return
 		}
 
 		// Session Creation
 		token, err := utils.GenerateUUID()
 		if err != nil {
-			http.Error(w, "Internal server error", http.StatusInternalServerError)
+			utils.RenderErrorTemplate(w, 500)
 			return
 		}
 
 		session, err := e.DB.CreateSession(user.ID, token)
 		if err != nil {
-			http.Error(w, "Internal server error", http.StatusBadRequest)
+			utils.RenderErrorTemplate(w, 500)
 			return
 		}
 
@@ -74,6 +68,6 @@ func (e Env) LoginHandler(w http.ResponseWriter, r *http.Request) {
 		http.Redirect(w, r, "/", http.StatusSeeOther)
 
 	default:
-		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
+		utils.RenderErrorTemplate(w, 405)
 	}
 }
