@@ -1,7 +1,5 @@
 package models
 
-import "time"
-
 // BaseView contains data that is reused by most pages
 type BaseView struct {
 	LoggedIn bool
@@ -25,7 +23,8 @@ type ErrorView struct {
 }
 
 type CommentView struct {
-	Username string 
-	Content string
-	CreatedAt time.Time
+	BaseView
+	Username  string
+	Content   string
+	CreatedAt string
 }

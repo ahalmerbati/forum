@@ -7,7 +7,7 @@
 </head>
 <body>
     {{range .Posts}}
-    <h3>{{.Title}}</h3>
+    <a href="/post/{{.ID}}"><h3>{{.Title}}</h3></a>
     <p>{{.Content}}</p>
     {{end}}
 

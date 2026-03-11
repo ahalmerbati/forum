@@ -112,7 +112,7 @@ func (e Env) ViewPostHandler(w http.ResponseWriter, r *http.Request) {
 	for _, comment := range comments {
 		commentView := &models.CommentView{
 			Content:   comment.Content,
-			CreatedAt: comment.CreatedAt,
+			CreatedAt: utils.TimeAgo(comment.CreatedAt),
 		}
 
 		commentView.Username, err = e.DB.GetUsernameByID(comment.UserID)
