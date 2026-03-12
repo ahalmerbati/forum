@@ -1,1 +1,84 @@
-package models 
+package models
+
+import (
+	"database/sql"
+	"errors"
+	"fmt"
+)
+
+type PostLike struct {
+	ID     int
+	Value  int
+	UserID int
+	PostID int
+}
+
+type CommentLike struct {
+	ID        int
+	Value     int
+	UserID    int
+	CommentID int
+}
+
+func (db *Database) TogglePostLike(userID, postID, value int) error {
+	row := db.Connection.QueryRow(`SELECT id, value, user_id, post_id FROM posts_likes WHERE user_id = ? AND post_id = ?`, userID, postID)
+
+	postLike := &PostLike{}
+
+	err := row.Scan(&postLike.ID, &postLike.Value, &postLike.UserID, &postLike.PostID)
+	if err != nil {
+		if errors.Is(err, sql.ErrNoRows) {
+			_, err := db.Connection.Exec(`INSERT INTO posts_likes(value, user_id, post_id) VALUES(?,?,?)`, value, userID, postID)
+			if err != nil {
+				return fmt.Errorf("failed to insert post like: %v", err)
+			}
+			return nil
+		}
+		return fmt.Errorf("database error: %v", err)
+	}
+
+	if postLike.Value == value {
+		_, err := db.Connection.Exec(`DELETE FROM posts_likes WHERE user_id = ? AND post_id = ?`, userID, postID)
+		if err != nil {
+			return fmt.Errorf("failed to delete post like: %v", err)
+		}
+	} else {
+		_, err := db.Connection.Exec(`UPDATE posts_likes SET value = ? WHERE user_id = ? AND post_id = ?`, value, userID, postID)
+		if err != nil {
+			return fmt.Errorf("failed to update post like: %v", err)
+		}
+	}
+
+	return nil
+}
+
+func (db *Database) ToggleCommentLike(userID, commentID, value int) error {
+	row := db.Connection.QueryRow(`SELECT id, value, user_id, comment_id FROM comments_likes WHERE user_id = ? AND comment_id = ?`, userID, commentID)
+
+	commentLike := &CommentLike{}
+
+	err := row.Scan(&commentLike.ID, &commentLike.Value, &commentLike.UserID, &commentLike.CommentID)
+	if err != nil {
+		if errors.Is(err, sql.ErrNoRows) {
+			_, err := db.Connection.Exec(`INSERT INTO comments_likes(value, user_id, comment_id) VALUES(?,?,?)`, value, userID, commentID)
+			if err != nil {
+				return fmt.Errorf("failed to insert comment like: %v", err)
+			}
+			return nil
+		}
+		return fmt.Errorf("database error: %v", err)
+	}
+
+	if commentLike.Value == value {
+		_, err := db.Connection.Exec(`DELETE FROM comments_likes WHERE user_id = ? AND comment_id = ?`, userID, commentID)
+		if err != nil {
+			return fmt.Errorf("failed to delete comment lile: %v", err)
+		}
+	} else {
+		_, err := db.Connection.Exec(`UPDATE comments_likes SET value = ? WHERE user_id = ? AND comment_id = ?`, value, userID, commentID)
+		if err != nil {
+			return fmt.Errorf("failed to update comment like: %v", err)
+		}
+	}
+	return nil
+}
