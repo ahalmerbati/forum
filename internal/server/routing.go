@@ -12,9 +12,11 @@ func RegisterRoutes(env handlers.Env) *http.ServeMux {
 	mux.HandleFunc("/register", env.RegisterHandler)
 	mux.HandleFunc("/login", env.LoginHandler)
 	mux.HandleFunc("/logout", env.LogoutHandler)
-	mux.HandleFunc("/post", env.PostHandler)
+	mux.HandleFunc("/post", env.CreatePostHandler)
 	mux.HandleFunc("/post/", env.ViewPostHandler)
 	mux.HandleFunc("/comment", env.CommentHandler)
+	mux.HandleFunc("/post-like", env.PostLikeHandler)
+	mux.HandleFunc("/comment-like", env.CommentLikeHandler)
 
 	return mux
 }

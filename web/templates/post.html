@@ -12,6 +12,17 @@
     {{range .Comments}}
     <p>{{.Username}} {{.CreatedAt}}</p>
     <p>{{.Content}}</p>
+
+    {{if .LoggedIn}}
+     <form action="/comment-like" method="POST">
+        <button type="submit" name="value" value="1">Like</button>
+        <button type="submit" name="value" value="-1">Dislike</button>
+        <input type="hidden" name="commentID" value="{{.ID}}">
+
+    </form>
+    {{end}}
+    {{.LikeCount}}
+    {{.DislikeCount}}
     {{end}}
 
     {{if .LoggedIn}}
@@ -20,8 +31,17 @@
 
         <button type="submit">Comment</button>
         <input type="hidden" name="postID" value="{{.Post.ID}}">
+
+    </form>
+
+    <form action="/post-like" method="POST">
+        <button type="submit" name="value" value="1">Like</button>
+        <button type="submit" name="value" value="-1">Dislike</button>
+        <input type="hidden" name="postID" value="{{.Post.ID}}">
     </form>
     {{end}}
+    {{.LikeCount}}
+    {{.DislikeCount}}
 
 </body>
 </html>

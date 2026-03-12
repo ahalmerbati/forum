@@ -1,6 +1,8 @@
 package models
 
 import (
+	"database/sql"
+	"errors"
 	"fmt"
 	"time"
 )
@@ -51,4 +53,19 @@ func (db *Database) GetCommentsByPostID(postID int) ([]*Comment, error) {
 	}
 
 	return comments, nil
+}
+
+func (db *Database) GetPostIDByComment(commentID int) (int, error) {
+	row := db.Connection.QueryRow(`SELECT post_id FROM comments WHERE id = ?`, commentID)
+
+	var postID int
+	err := row.Scan(&postID)
+	if err != nil {
+		if errors.Is(err, sql.ErrNoRows) {
+			return 0, nil
+		}
+		return 0, fmt.Errorf("database error: %v", err)
+	}
+
+	return postID, nil
 }

@@ -12,8 +12,10 @@ type HomeView struct {
 
 type PostView struct {
 	BaseView
-	Post     *Post
-	Comments []*CommentView
+	Post         *Post
+	Comments     []*CommentView
+	LikeCount    int
+	DislikeCount int
 }
 
 type ErrorView struct {
@@ -24,7 +26,10 @@ type ErrorView struct {
 
 type CommentView struct {
 	BaseView
-	Username  string
-	Content   string
-	CreatedAt string
+	ID           int
+	Username     string
+	Content      string
+	CreatedAt    string
+	LikeCount    int
+	DislikeCount int
 }

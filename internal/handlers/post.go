@@ -8,7 +8,7 @@ import (
 	"strings"
 )
 
-func (e Env) PostHandler(w http.ResponseWriter, r *http.Request) {
+func (e Env) CreatePostHandler(w http.ResponseWriter, r *http.Request) {
 	switch r.Method {
 	case http.MethodGet:
 		// Only logged in users can see the Create
@@ -95,13 +95,23 @@ func (e Env) ViewPostHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	view := models.PostView{}
-	view.Post = post
+	postView := models.PostView{}
+	postView.Post = post
+	postView.LikeCount, err = e.DB.GetPostLikes(id, 1)
+	if err != nil {
+		utils.RenderErrorTemplate(w, 500)
+		return
+	}
+	postView.DislikeCount, err = e.DB.GetPostLikes(id, -1)
+	if err != nil {
+		utils.RenderErrorTemplate(w, 500)
+		return
+	}
 	cookie, err := r.Cookie("forum_session")
 	if err == nil {
 		userID, _ := e.DB.GetUserIDFromSession(cookie.Value)
 		if userID > 0 {
-			view.LoggedIn = true
+			postView.LoggedIn = true
 		}
 	}
 	comments, err := e.DB.GetCommentsByPostID(id)
@@ -111,9 +121,22 @@ func (e Env) ViewPostHandler(w http.ResponseWriter, r *http.Request) {
 	}
 	for _, comment := range comments {
 		commentView := &models.CommentView{
+			ID:        comment.ID,
 			Content:   comment.Content,
 			CreatedAt: utils.TimeAgo(comment.CreatedAt),
 		}
+		commentView.LikeCount, err = e.DB.GetCommentLikes(comment.ID, 1)
+		if err != nil {
+			utils.RenderErrorTemplate(w, 500)
+			return
+		}
+		commentView.DislikeCount, err = e.DB.GetCommentLikes(comment.ID, -1)
+		if err != nil {
+			utils.RenderErrorTemplate(w, 500)
+			return
+		}
+
+		commentView.LoggedIn = postView.LoggedIn
 
 		commentView.Username, err = e.DB.GetUsernameByID(comment.UserID)
 		if err != nil {
@@ -121,8 +144,8 @@ func (e Env) ViewPostHandler(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 
-		view.Comments = append(view.Comments, commentView)
+		postView.Comments = append(postView.Comments, commentView)
 	}
 
-	utils.RenderTemplate(w, "post.html", view)
+	utils.RenderTemplate(w, "post.html", postView)
 }

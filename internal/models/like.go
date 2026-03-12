@@ -72,7 +72,7 @@ func (db *Database) ToggleCommentLike(userID, commentID, value int) error {
 	if commentLike.Value == value {
 		_, err := db.Connection.Exec(`DELETE FROM comments_likes WHERE user_id = ? AND comment_id = ?`, userID, commentID)
 		if err != nil {
-			return fmt.Errorf("failed to delete comment lile: %v", err)
+			return fmt.Errorf("failed to delete comment like: %v", err)
 		}
 	} else {
 		_, err := db.Connection.Exec(`UPDATE comments_likes SET value = ? WHERE user_id = ? AND comment_id = ?`, value, userID, commentID)
@@ -81,4 +81,34 @@ func (db *Database) ToggleCommentLike(userID, commentID, value int) error {
 		}
 	}
 	return nil
+}
+
+func (db *Database) GetPostLikes(postID, value int) (int, error) {
+	row := db.Connection.QueryRow(`SELECT COUNT(*) FROM posts_likes WHERE post_id = ? AND value = ?`, postID, value)
+
+	var postLikeCount int
+	err := row.Scan(&postLikeCount)
+	if err != nil {
+		if errors.Is(err, sql.ErrNoRows) {
+			return 0, nil
+		}
+		return 0, fmt.Errorf("database error: %v", err)
+	}
+
+	return postLikeCount, nil
+}
+
+func (db *Database) GetCommentLikes(commentID, value int) (int, error) {
+	row := db.Connection.QueryRow(`SELECT COUNT(*) FROM comments_likes WHERE comment_id = ? AND value = ?`, commentID, value)
+
+	var commentLikeCount int
+	err := row.Scan(&commentLikeCount)
+	if err != nil {
+		if errors.Is(err, sql.ErrNoRows) {
+			return 0, nil
+		}
+		return 0, fmt.Errorf("database error: %v", err)
+	}
+
+	return commentLikeCount, nil
 }
