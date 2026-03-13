@@ -24,11 +24,17 @@ func (e Env) CreatePostHandler(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 
-		view := models.PostView{}
-		view.LoggedIn = true
+		postView := models.PostView{}
+		postView.LoggedIn = true
+
+		postView.AllCategories, err = e.DB.GetAllCategories()
+		if err != nil {
+			utils.RenderErrorTemplate(w, 500)
+			return
+		}
 
 		// Render post creation form
-		utils.RenderTemplate(w, "new-post.html", view)
+		utils.RenderTemplate(w, "new-post.html", postView)
 
 	case http.MethodPost:
 		// Identity Verification
@@ -45,6 +51,12 @@ func (e Env) CreatePostHandler(w http.ResponseWriter, r *http.Request) {
 		}
 
 		// Input Parsing
+		err = r.ParseForm()
+		if err != nil {
+			utils.RenderErrorTemplate(w, 500)
+			return
+		}
+		categories := r.Form["category"]
 		title := r.FormValue("title")
 		content := r.FormValue("content")
 
@@ -54,10 +66,23 @@ func (e Env) CreatePostHandler(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 
-		err = e.DB.CreatePost(title, content, userID)
+		postID, err := e.DB.CreatePost(title, content, userID)
 		if err != nil {
 			utils.RenderErrorTemplate(w, 500)
 			return
+		}
+
+		for _, category := range categories {
+			categoryID, err := strconv.Atoi(category)
+			if err != nil {
+				utils.RenderErrorTemplate(w, 400)
+				return
+			}
+			err = e.DB.CreatePostCategory(postID, categoryID)
+			if err != nil {
+				utils.RenderErrorTemplate(w, 500)
+				return
+			}
 		}
 
 		http.Redirect(w, r, "/", http.StatusSeeOther)
@@ -97,6 +122,11 @@ func (e Env) ViewPostHandler(w http.ResponseWriter, r *http.Request) {
 
 	postView := models.PostView{}
 	postView.Post = post
+	postView.PostCategories, err = e.DB.GetPostCategory(post.ID)
+	if err != nil {
+		utils.RenderErrorTemplate(w, 500)
+		return
+	}
 	postView.LikeCount, err = e.DB.GetPostLikes(id, 1)
 	if err != nil {
 		utils.RenderErrorTemplate(w, 500)

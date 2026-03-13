@@ -20,6 +20,11 @@
         <label for="content">Content</label>
         <input type="content" id="content" name="content"><br>
 
+        {{range .AllCategories}}
+        <label for="category">{{.CategoryType}}</label>
+        <input type="checkbox" id="category" name="category" value="{{.ID}}"><br>
+        {{end}}
+
         <br><button type="submit">Submit Post</button>
     </form>
 </body>

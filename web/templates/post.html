@@ -8,6 +8,9 @@
 <body>
     <h3>{{.Post.Title}}</h3>
     <p>{{.Post.Content}}</p>
+    {{range .PostCategories}}
+    {{.CategoryType}}
+    {{end}}
 
     {{range .Comments}}
     <p>{{.Username}} {{.CreatedAt}}</p>

@@ -17,15 +17,21 @@ type Post struct {
 }
 
 // CreatePost inserts a new post to the database
-func (db *Database) CreatePost(title, content string, userID int) error {
+func (db *Database) CreatePost(title, content string, userID int) (int, error) {
 	createdAt := time.Now()
 
-	_, err := db.Connection.Exec(`INSERT INTO posts(title, content, created_at, user_id) VALUES(?,?,?,?)`, title, content, createdAt, userID)
+	result, err := db.Connection.Exec(`INSERT INTO posts(title, content, created_at, user_id) VALUES(?,?,?,?)`, title, content, createdAt, userID)
 	if err != nil {
-		return fmt.Errorf("failed to insert post: %v", err)
+		return 0, fmt.Errorf("failed to insert post: %v", err)
 	}
 
-	return nil
+	id, err := result.LastInsertId()
+	if err != nil {
+		return 0, fmt.Errorf("failed to get last insert id: %v", err)
+	}
+
+
+	return int(id), nil
 }
 
 // GetPosts retrieves all posts from the database, newest first.

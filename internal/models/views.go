@@ -16,6 +16,8 @@ type PostView struct {
 	Comments     []*CommentView
 	LikeCount    int
 	DislikeCount int
+	AllCategories []*Category
+	PostCategories []*Category
 }
 
 type ErrorView struct {
@@ -33,3 +35,4 @@ type CommentView struct {
 	LikeCount    int
 	DislikeCount int
 }
+

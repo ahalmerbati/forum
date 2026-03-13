@@ -65,7 +65,7 @@ FOREIGN KEY (comment_id) REFERENCES comments(id)
 		// categories table
 		`CREATE TABLE IF NOT EXISTS categories (
 id INTEGER PRIMARY KEY AUTOINCREMENT,
-category_type TEXT
+category_type TEXT UNIQUE
 );`,
 		// post_categories table
 		`CREATE TABLE IF NOT EXISTS post_categories (
@@ -74,6 +74,11 @@ category_id INTEGER,
 FOREIGN KEY (post_id) REFERENCES posts(id),
 FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE CASCADE
 );`,
+
+		// the pre-defined category types
+		`INSERT OR IGNORE INTO categories(category_type) VALUES
+		('Technology'), ('Politics'), ('News'), ('Gaming'), ('Sports'), 
+		('Science'), ('Entertainment'), ('Food'), ('Travel'), ('Other');`,
 	}
 
 	for _, query := range queries {
