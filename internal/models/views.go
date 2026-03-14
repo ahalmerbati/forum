@@ -8,6 +8,7 @@ type BaseView struct {
 type HomeView struct {
 	BaseView
 	Posts []*Post
+	AllCategories []*Category
 }
 
 type PostView struct {

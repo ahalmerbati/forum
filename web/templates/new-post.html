@@ -1,31 +1,34 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Create A Post</title>
-</head>
-<body>
+  </head>
+  <body>
     {{if .LoggedIn}}
     <form action="/logout" method="POST">
-        <button type="submit">Logout</button>
-    </form>   
+      <button type="submit">Logout</button>
+    </form>
     {{end}}
 
     <form action="/post" method="POST">
-        
-        <label for="title">Title</label>
-        <input type="text" id="title" name="title"><br>
+      <label for="title">Title</label>
+      <input type="text" id="title" name="title" />
+      <br />
 
-        <label for="content">Content</label>
-        <input type="content" id="content" name="content"><br>
+      <label for="content">Content</label>
+      <input type="content" id="content" name="content" />
+      <br />
 
-        {{range .AllCategories}}
-        <label for="category">{{.CategoryType}}</label>
-        <input type="checkbox" id="category" name="category" value="{{.ID}}"><br>
-        {{end}}
+      {{range .AllCategories}}
+      <label for="category">{{.CategoryType}}</label>
+      <input type="checkbox" id="category" name="category" value="{{.ID}}" />
+      <br />
+      {{end}}
 
-        <br><button type="submit">Submit Post</button>
+      <br />
+      <button type="submit">Submit Post</button>
     </form>
-</body>
+  </body>
 </html>

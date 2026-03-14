@@ -1,28 +1,37 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Home Page</title>
-</head>
-<body>
-    {{range .Posts}}
+  </head>
+  <body>
+    <form action="/" method="GET">
+      {{range .AllCategories}}
+      <input type="checkbox" name="category" value="{{.ID}}" />
+      {{.CategoryType}} {{end}}
+      <input type="hidden" name="filter" value="category" />
+      <button type="submit">Filter</button>
+      <a href="/">Reset</a>
+    </form>
+    {{if .LoggedIn}}
+    <a href="/?filter=liked">My Liked Posts</a>
+    <a href="/?filter=posted">My Posts</a>
+    {{end}} {{range .Posts}}
     <a href="/post/{{.ID}}"><h3>{{.Title}}</h3></a>
     <p>{{.Content}}</p>
-    {{end}}
-
-    {{if .LoggedIn}}
+    {{end}} {{if .LoggedIn}}
     <form action="/logout" method="POST">
-        <button type="submit">Logout</button>
+      <button type="submit">Logout</button>
     </form>
     {{end}}
 
     <nav>
-        {{if .LoggedIn}}
-        <a href="/post">Create a Post</a>
-        {{else}}
-        <a href="/login">Login</a>
-        {{end}}
+      {{if .LoggedIn}}
+      <a href="/post">Create a Post</a>
+      {{else}}
+      <a href="/login">Login</a>
+      {{end}}
     </nav>
-</body>
+  </body>
 </html>
