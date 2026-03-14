@@ -8,25 +8,13 @@ import (
 	"strings"
 )
 
-func (e Env) CreatePostHandler(w http.ResponseWriter, r *http.Request) {
+func (e Env) CreatePostHandler(w http.ResponseWriter, r *http.Request, userID int) {
 	switch r.Method {
 	case http.MethodGet:
-		// Only logged in users can see the Create
-		cookie, err := r.Cookie("forum_session")
-		if err != nil {
-			http.Redirect(w, r, "/login", http.StatusSeeOther)
-			return
-		}
-
-		userID, _ := e.DB.GetUserIDFromSession(cookie.Value)
-		if userID <= 0 {
-			http.Redirect(w, r, "/login", http.StatusSeeOther)
-			return
-		}
-
 		postView := models.PostView{}
 		postView.LoggedIn = true
 
+		var err error
 		postView.AllCategories, err = e.DB.GetAllCategories()
 		if err != nil {
 			utils.RenderErrorTemplate(w, 500)
@@ -37,21 +25,8 @@ func (e Env) CreatePostHandler(w http.ResponseWriter, r *http.Request) {
 		utils.RenderTemplate(w, "new-post.html", postView)
 
 	case http.MethodPost:
-		// Identity Verification
-		cookie, err := r.Cookie("forum_session")
-		if err != nil {
-			utils.RenderErrorTemplate(w, 401)
-			return
-		}
-
-		userID, err := e.DB.GetUserIDFromSession(cookie.Value)
-		if err != nil || userID <= 0 {
-			utils.RenderErrorTemplate(w, 401)
-			return
-		}
-
 		// Input Parsing
-		err = r.ParseForm()
+		err := r.ParseForm()
 		if err != nil {
 			utils.RenderErrorTemplate(w, 500)
 			return
@@ -92,7 +67,7 @@ func (e Env) CreatePostHandler(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
-func (e Env) ViewPostHandler(w http.ResponseWriter, r *http.Request) {
+func (e Env) ViewPostHandler(w http.ResponseWriter, r *http.Request, userID int) {
 	if r.Method != http.MethodGet {
 		utils.RenderErrorTemplate(w, 405)
 		return
@@ -122,6 +97,8 @@ func (e Env) ViewPostHandler(w http.ResponseWriter, r *http.Request) {
 
 	postView := models.PostView{}
 	postView.Post = post
+	postView.LoggedIn = userID > 0
+
 	postView.PostCategories, err = e.DB.GetPostCategory(post.ID)
 	if err != nil {
 		utils.RenderErrorTemplate(w, 500)
@@ -137,13 +114,7 @@ func (e Env) ViewPostHandler(w http.ResponseWriter, r *http.Request) {
 		utils.RenderErrorTemplate(w, 500)
 		return
 	}
-	cookie, err := r.Cookie("forum_session")
-	if err == nil {
-		userID, _ := e.DB.GetUserIDFromSession(cookie.Value)
-		if userID > 0 {
-			postView.LoggedIn = true
-		}
-	}
+
 	comments, err := e.DB.GetCommentsByPostID(id)
 	if err != nil {
 		utils.RenderErrorTemplate(w, 500)

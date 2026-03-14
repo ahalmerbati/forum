@@ -7,20 +7,13 @@ import (
 )
 
 // RegisterHandler manages the /register route, serving the form or creating new user accounts.
-func (e Env) RegisterHandler(w http.ResponseWriter, r *http.Request) {
+func (e Env) RegisterHandler(w http.ResponseWriter, r *http.Request, userID int) {
 	switch r.Method {
 	case http.MethodGet:
-		// Bounce users who are already logged in
-		cookie, err := r.Cookie("forum_session")
-		if err == nil {
-			userID, _ := e.DB.GetUserIDFromSession(cookie.Value)
-			if userID > 0 {
-				http.Redirect(w, r, "/", http.StatusSeeOther)
-				return
-			}
+		if userID > 0 {
+			http.Redirect(w, r, "/", http.StatusSeeOther)
+			return
 		}
-
-		// Render registration page
 		utils.RenderTemplate(w, "register.html", nil)
 
 	case http.MethodPost:

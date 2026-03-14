@@ -7,21 +7,9 @@ import (
 	"strconv"
 )
 
-func (e Env) PostLikeHandler(w http.ResponseWriter, r *http.Request) {
+func (e Env) PostLikeHandler(w http.ResponseWriter, r *http.Request, userID int) {
 	if r.Method != http.MethodPost {
 		utils.RenderErrorTemplate(w, 405)
-		return
-	}
-
-	cookie, err := r.Cookie("forum_session")
-	if err != nil {
-		utils.RenderErrorTemplate(w, 401)
-		return
-	}
-
-	userID, err := e.DB.GetUserIDFromSession(cookie.Value)
-	if err != nil || userID <= 0 {
-		utils.RenderErrorTemplate(w, 401)
 		return
 	}
 
@@ -48,21 +36,9 @@ func (e Env) PostLikeHandler(w http.ResponseWriter, r *http.Request) {
 	http.Redirect(w, r, fmt.Sprintf("/post/%d", postID), http.StatusSeeOther)
 }
 
-func (e Env) CommentLikeHandler(w http.ResponseWriter, r *http.Request) {
+func (e Env) CommentLikeHandler(w http.ResponseWriter, r *http.Request, userID int) {
 	if r.Method != http.MethodPost {
 		utils.RenderErrorTemplate(w, 405)
-		return
-	}
-
-	cookie, err := r.Cookie("forum_session")
-	if err != nil {
-		utils.RenderErrorTemplate(w, 401)
-		return
-	}
-
-	userID, err := e.DB.GetUserIDFromSession(cookie.Value)
-	if err != nil || userID <= 0 {
-		utils.RenderErrorTemplate(w, 401)
 		return
 	}
 

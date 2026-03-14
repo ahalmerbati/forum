@@ -42,7 +42,12 @@ func ValidatePassword(password string) error {
 	if len(password) < 8 || len(password) > 20 {
 		return fmt.Errorf("password length must be between 8 and 20 characters")
 	}
-	hasSpecial := false
+
+	var (
+		hasSpecial   = false
+		hasLowercase = false
+		hasUppercase = false
+	)
 
 	for i := 0; i < len(password); i++ {
 		char := password[i]
@@ -50,14 +55,33 @@ func ValidatePassword(password string) error {
 			return fmt.Errorf("password can only contain printable ASCII characters")
 		}
 
-		if !((char >= 'a' && char <= 'z') || (char >= 'A' && char <= 'Z') || (char >= '0' && char <= '9')) {
+		if char >= 'a' && char <= 'z' {
+			hasLowercase = true
+		} else if char >= 'A' && char <= 'Z' {
+			hasUppercase = true
+		} else if char >= '0' && char <= '9' {
+			continue
+		} else {
 			hasSpecial = true
 		}
 	}
 
-	if !hasSpecial {
-		return fmt.Errorf("password must contain at least one special character")
+	var missing []string
+
+	if !hasUppercase {
+		missing = append(missing, "one uppercase letter")
 	}
+	if !hasLowercase {
+		missing = append(missing, "one lowercase letter")
+	}
+	if !hasSpecial {
+		missing = append(missing, "one special character")
+	}
+
+	if len(missing) > 0 {
+		return fmt.Errorf("password must contain: %s", strings.Join(missing, ", "))
+	}
+
 	return nil
 }
 

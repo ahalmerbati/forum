@@ -7,21 +7,9 @@ import (
 	"strconv"
 )
 
-func (e Env) CommentHandler(w http.ResponseWriter, r *http.Request) {
+func (e Env) CommentHandler(w http.ResponseWriter, r *http.Request, userID int) {
 	if r.Method != http.MethodPost {
 		utils.RenderErrorTemplate(w, 405)
-		return
-	}
-
-	cookie, err := r.Cookie("forum_session")
-	if err != nil {
-		utils.RenderErrorTemplate(w, 401)
-		return
-	}
-
-	userID, err := e.DB.GetUserIDFromSession(cookie.Value)
-	if err != nil || userID <= 0 {
-		utils.RenderErrorTemplate(w, 401)
 		return
 	}
 

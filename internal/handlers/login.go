@@ -8,20 +8,14 @@ import (
 )
 
 // LoginHandler manages the /login route, serving the form or authenticating credentials.
-func (e Env) LoginHandler(w http.ResponseWriter, r *http.Request) {
+func (e Env) LoginHandler(w http.ResponseWriter, r *http.Request, userID int) {
 	switch r.Method {
 	case http.MethodGet:
-		// Bounce users who are already logged in to home page
-		cookie, err := r.Cookie("forum_session")
-		if err == nil {
-			userID, _ := e.DB.GetUserIDFromSession(cookie.Value)
+		if userID > 0 {
+			http.Redirect(w, r, "/", http.StatusSeeOther)
+			return
 
-			if userID > 0 {
-				http.Redirect(w, r, "/", http.StatusSeeOther)
-				return
-			}
 		}
-
 		// Render login page
 		utils.RenderTemplate(w, "login.html", nil)
 

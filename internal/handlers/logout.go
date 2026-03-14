@@ -6,28 +6,23 @@ import (
 )
 
 // LogoutHandler manages the /logout route, deleting the session from the database and clearing the session cookie from the browser.
-func (e Env) LogoutHandler(w http.ResponseWriter, r *http.Request) {
+func (e Env) LogoutHandler(w http.ResponseWriter, r *http.Request, userID int) {
 	if r.Method != http.MethodPost {
 		utils.RenderErrorTemplate(w, 405)
 		return
 	}
+	
+	cookie, _ := r.Cookie("forum_session")
 
-	cookie, err := r.Cookie("forum_session")
-	if err != nil {
-		return
-	}
+	e.DB.DeleteSession(cookie.Value)
 
-	err = e.DB.DeleteSession(cookie.Value)
-	if err != nil {
-		utils.RenderErrorTemplate(w, 500)
-		return
-	}
-
-	cleared := &http.Cookie{
-		Name: "forum_session",
+	http.SetCookie(w, &http.Cookie{
+		Name:   "forum_session",
+		Value:  "",
+		Path:   "/",
 		MaxAge: -1,
-	}
+		HttpOnly: true,
+	})
 
-	http.SetCookie(w, cleared)
 	http.Redirect(w, r, "/", http.StatusSeeOther)
 }
