@@ -5,8 +5,7 @@ import (
 	"strconv"
 )
 
-// GetPort parses a slice of arguments to determine the server port.
-// It defaults to ":8080" if no arguments are provided
+// GetPort parses a slice of command-line arguments to determine and validate the server port
 func GetPort(args []string) (string, error) {
 	if len(args) > 1 {
 		return "", fmt.Errorf("invalid length of arguments")
@@ -18,7 +17,7 @@ func GetPort(args []string) (string, error) {
 	return checkPort(args[0])
 }
 
-// checkPort validates that the port is a number within a restricted range
+// checkPort validates that the provided port string is a numeric value within the allowed range
 func checkPort(port string) (string, error) {
 	portNum, err := strconv.Atoi(port)
 	if err != nil {

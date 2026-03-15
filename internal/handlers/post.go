@@ -8,6 +8,7 @@ import (
 	"strings"
 )
 
+// CreatePostHandler manages the creation of new posts, handling both the form display and data submission
 func (e Env) CreatePostHandler(w http.ResponseWriter, r *http.Request, userID int) {
 	switch r.Method {
 	case http.MethodGet:
@@ -21,11 +22,9 @@ func (e Env) CreatePostHandler(w http.ResponseWriter, r *http.Request, userID in
 			return
 		}
 
-		// Render post creation form
 		utils.RenderTemplate(w, "new-post.html", postView)
 
 	case http.MethodPost:
-		// Input Parsing
 		err := r.ParseForm()
 		if err != nil {
 			utils.RenderErrorTemplate(w, 500)
@@ -67,6 +66,7 @@ func (e Env) CreatePostHandler(w http.ResponseWriter, r *http.Request, userID in
 	}
 }
 
+// ViewPostHandler retrieves a specific post by ID and displays its details, including categories, likes, and comments
 func (e Env) ViewPostHandler(w http.ResponseWriter, r *http.Request, userID int) {
 	if r.Method != http.MethodGet {
 		utils.RenderErrorTemplate(w, 405)

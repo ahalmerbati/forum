@@ -6,8 +6,7 @@ import (
 	"github.com/gofrs/uuid"
 )
 
-// GenerateUUID generates a new random UUID for use as a session cookie value.
-// It returns the UUID as a string or an error if generation fails.
+// GenerateUUID creates a unique version 4 UUID string to be used for secure session identification
 func GenerateUUID() (string, error) {
 	token, err := uuid.NewV4()
 	if err != nil {

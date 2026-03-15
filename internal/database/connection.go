@@ -7,8 +7,7 @@ import (
 	_ "github.com/mattn/go-sqlite3"
 )
 
-// OpenConnection opens the SQLite database file and verifies the connection
-// It enables foreign key support and returns an error if the initialization fails
+// OpenConnection opens the SQLite database file, verifies the connection and enables foreign key support
 func OpenConnection() (*sql.DB, error) {
 	db, err := sql.Open("sqlite3", "./data/forum.db")
 	if err != nil {

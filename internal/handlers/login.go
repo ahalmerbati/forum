@@ -7,7 +7,7 @@ import (
 	"golang.org/x/crypto/bcrypt"
 )
 
-// LoginHandler manages the /login route, serving the form or authenticating credentials.
+// LoginHandler manages user authentication, verifying credentials and establishing sessions via cookies
 func (e Env) LoginHandler(w http.ResponseWriter, r *http.Request, userID int) {
 	switch r.Method {
 	case http.MethodGet:
@@ -16,11 +16,9 @@ func (e Env) LoginHandler(w http.ResponseWriter, r *http.Request, userID int) {
 			return
 
 		}
-		// Render login page
 		utils.RenderTemplate(w, "login.html", nil)
 
 	case http.MethodPost:
-		// Input parsing
 		email := r.FormValue("email")
 		password := r.FormValue("password")
 
@@ -36,7 +34,6 @@ func (e Env) LoginHandler(w http.ResponseWriter, r *http.Request, userID int) {
 			return
 		}
 
-		// Session Creation
 		token, err := utils.GenerateUUID()
 		if err != nil {
 			utils.RenderErrorTemplate(w, 500)
@@ -49,7 +46,6 @@ func (e Env) LoginHandler(w http.ResponseWriter, r *http.Request, userID int) {
 			return
 		}
 
-		// Set secure cookie and redirect
 		cookie := &http.Cookie{
 			Name:     "forum_session",
 			Value:    session.Cookie,

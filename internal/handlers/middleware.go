@@ -2,7 +2,7 @@ package handlers
 
 import "net/http"
 
-// AuthMiddleware wraps a handler to ensure the user is logged in
+// AuthMiddleware restricts access to authenticated users only, redirecting guest users to the login page
 func (e Env) AuthMiddleware(next AuthenticatedHandler) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		cookie, err := r.Cookie("forum_session")
@@ -13,7 +13,6 @@ func (e Env) AuthMiddleware(next AuthenticatedHandler) http.HandlerFunc {
 
 		userID, err := e.DB.GetUserIDFromSession(cookie.Value)
 		if err != nil || userID <= 0 {
-			// Clear invalid cookie
 			http.SetCookie(w, &http.Cookie{
 				Name:   "forum_session",
 				MaxAge: -1,
@@ -26,7 +25,7 @@ func (e Env) AuthMiddleware(next AuthenticatedHandler) http.HandlerFunc {
 	}
 }
 
-// SessionMiddleware
+// SessionMiddleware identifies the current user for all requests without enforcing a mandatory login
 func (e Env) SessionMiddleware(next AuthenticatedHandler) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		cookie, err := r.Cookie("forum_session")
@@ -37,7 +36,6 @@ func (e Env) SessionMiddleware(next AuthenticatedHandler) http.HandlerFunc {
 
 		userID, err := e.DB.GetUserIDFromSession(cookie.Value) 
 		if err != nil || userID <= 0 {
-			// Clear invalid cookie
 			http.SetCookie(w, &http.Cookie{
 				Name:   "forum_session",
 				MaxAge: -1,

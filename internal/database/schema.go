@@ -5,8 +5,7 @@ import (
 	"fmt"
 )
 
-// InitSchema executes a series of query statements to ensure the database structure is present.
-// It uses 'IF NOT EXISTS' to allow safe re-runs during application startup.
+// InitSchema creates the necessary database tables and populates default categories if they do not exist
 func InitSchema(db *sql.DB) error {
 	queries := []string{
 		// users table
@@ -56,11 +55,12 @@ FOREIGN KEY (post_id) REFERENCES posts(id) ON DELETE CASCADE
 		// comments_likes table
 		`CREATE TABLE IF NOT EXISTS comments_likes (
 id INTEGER PRIMARY KEY AUTOINCREMENT,
-value INTEGER,
-user_id INTEGER,
-comment_id INTEGER,
+value INTEGER NOT NULL,
+user_id INTEGER NOT NULL,
+comment_id INTEGER NOT NULL,
+UNIQUE(user_id, comment_id),
 FOREIGN KEY (user_id) REFERENCES users(id),
-FOREIGN KEY (comment_id) REFERENCES comments(id)
+FOREIGN KEY (comment_id) REFERENCES comments(id) ON DELETE CASCADE
 );`,
 		// categories table
 		`CREATE TABLE IF NOT EXISTS categories (

@@ -7,21 +7,20 @@ import (
 	"strconv"
 )
 
+// PostLikeHandler processes likes and dislikes for posts, redirecting the user back to the post detail view
 func (e Env) PostLikeHandler(w http.ResponseWriter, r *http.Request, userID int) {
 	if r.Method != http.MethodPost {
 		utils.RenderErrorTemplate(w, 405)
 		return
 	}
 
-	postIDString := r.FormValue("postID")
-	postID, err := strconv.Atoi(postIDString)
+	postID, err := strconv.Atoi(r.FormValue("postID"))
 	if err != nil {
 		utils.RenderErrorTemplate(w, 400)
 		return
 	}
 
-	valueString := r.FormValue("value")
-	value, err := strconv.Atoi(valueString)
+	value, err := strconv.Atoi(r.FormValue("value"))
 	if err != nil {
 		utils.RenderErrorTemplate(w, 400)
 		return
@@ -36,21 +35,20 @@ func (e Env) PostLikeHandler(w http.ResponseWriter, r *http.Request, userID int)
 	http.Redirect(w, r, fmt.Sprintf("/post/%d", postID), http.StatusSeeOther)
 }
 
+// CommentLikeHandler processes likes and dislikes for comments and redirects the user to the parent post's view
 func (e Env) CommentLikeHandler(w http.ResponseWriter, r *http.Request, userID int) {
 	if r.Method != http.MethodPost {
 		utils.RenderErrorTemplate(w, 405)
 		return
 	}
 
-	commentIDString := r.FormValue("commentID")
-	commentID, err := strconv.Atoi(commentIDString)
+	commentID, err := strconv.Atoi(r.FormValue("commentID"))
 	if err != nil {
 		utils.RenderErrorTemplate(w, 400)
 		return
 	}
 
-	valueString := r.FormValue("value")
-	value, err := strconv.Atoi(valueString)
+	value, err := strconv.Atoi(r.FormValue("value"))
 	if err != nil {
 		utils.RenderErrorTemplate(w, 400)
 		return

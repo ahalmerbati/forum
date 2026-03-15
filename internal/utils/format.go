@@ -5,6 +5,7 @@ import (
 	"time"
 )
 
+// TimeAgo converts a timestamp into a relative human-readable string
 func TimeAgo(t time.Time) string {
 	duration := time.Since(t)
 

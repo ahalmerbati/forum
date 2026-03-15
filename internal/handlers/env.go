@@ -1,15 +1,14 @@
 package handlers
 
 import (
-	"forum/internal/models"
+	"forum/internal/database"
 	"net/http"
 )
 
-// Env provides the handlers with access to shared application dependencies
+// Env provides the handlers with access to shared application dependencies (the database)
 type Env struct {
-	DB *models.Database
+	DB *database.Database
 }
 
-// AuthenticatedHandler is a function type that takes userID as an extra parameter
+// AuthenticatedHandler defines a function signature for handlers that require a validated user ID
 type AuthenticatedHandler func(w http.ResponseWriter, r *http.Request, userID int)
-

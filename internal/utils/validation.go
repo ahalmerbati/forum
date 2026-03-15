@@ -6,8 +6,7 @@ import (
 	"strings"
 )
 
-// ValidateUsername ensures the username is between 4-20 characters
-// and contains only printable ASCII characters
+// ValidateUsername checks if the username meets length requirements and consists of printable ASCII characters
 func ValidateUsername(username string) error {
 	if len(username) < 4 || len(username) > 20 {
 		return fmt.Errorf("length of username must be between 4 and 20 characters")
@@ -22,8 +21,7 @@ func ValidateUsername(username string) error {
 	return nil
 }
 
-// ValidateEmail ensures the email is a valid RFC 5322 address
-// with no display name (e.g. "Johnny Lawerence <john@example.com> is rejected")
+// ValidateEmail verifies that the provided string is a valid email address without additional display names
 func ValidateEmail(email string) error {
 	address, err := mail.ParseAddress(email)
 	if err != nil {
@@ -36,8 +34,7 @@ func ValidateEmail(email string) error {
 	return nil
 }
 
-// ValidatePassword ensures the password is between 8-20 printable ASCII characters
-// and contains at least one special character
+// ValidatePassword enforces security rules including length, character variety, and special character requirements
 func ValidatePassword(password string) error {
 	if len(password) < 8 || len(password) > 20 {
 		return fmt.Errorf("password length must be between 8 and 20 characters")
@@ -85,7 +82,7 @@ func ValidatePassword(password string) error {
 	return nil
 }
 
-// ValidatePost ensures that the post is not empty and must contain both a title and content
+// ValidatePost ensures that post titles and content are non-empty and stay within specified length limits
 func ValidatePost(title, content string) error {
 	t := strings.TrimSpace(title)
 	c := strings.TrimSpace(content)

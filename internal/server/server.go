@@ -7,8 +7,7 @@ import (
 	"time"
 )
 
-// StartServer initalizes and runs the HTTP server with custom timeouts and routing
-// It blocks until the server is shut down or returns an error
+// StartServer configures and launches the HTTP server with defined timeouts and route registration
 func StartServer(env handlers.Env, port string) error {
 	srv := &http.Server{
 		Addr:         port,

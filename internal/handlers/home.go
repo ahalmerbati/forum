@@ -7,74 +7,62 @@ import (
 	"strconv"
 )
 
-// HomeHandler manages the root route, displaying all posts and identifying the user's auth status
+// HomeHandler manages the root route, displaying posts based on optional filters such as categories, likes, or authorship
 func (e Env) HomeHandler(w http.ResponseWriter, r *http.Request, userID int) {
 	if r.Method != http.MethodGet {
 		utils.RenderErrorTemplate(w, 405)
 		return
 	}
 
-	view := models.HomeView{}
-	view.LoggedIn = userID > 0
-
 	posts := []*models.Post{}
 	var err error
-
 	filter := r.URL.Query().Get("filter")
 
 	switch filter {
-	case "liked":
+	case "liked", "posted":
 		if userID <= 0 {
 			http.Redirect(w, r, "/login", http.StatusSeeOther)
 			return
 		}
-		posts, err = e.DB.GetLikedPostsByUser(userID, 1)
 
-	case "posted":
-		if userID <= 0 {
-			http.Redirect(w, r, "/login", http.StatusSeeOther)
-			return
+		if filter == "liked" {
+			posts, err = e.DB.GetLikedPostsByUser(userID, 1)
+		} else {
+			posts, err = e.DB.GetPostsByUser(userID)
 		}
-		posts, err = e.DB.GetPostsByUser(userID)
-
 	case "category":
-		categories := r.URL.Query()["category"]
+		var ids []int
 
-		if len(categories) == 0 {
+		for _, s := range r.URL.Query()["category"] {
+			if id, convErr := strconv.Atoi(s); convErr == nil {
+				ids = append(ids, id)
+			}
+		}
+		if len(ids) == 0 {
 			utils.RenderErrorTemplate(w, 400)
 			return
 		}
-
-		var categoryIDs []int
-		for _, catStr := range categories {
-			categoryID, err := strconv.Atoi(catStr)
-
-			if err != nil {
-				utils.RenderErrorTemplate(w, 400)
-				return
-			}
-			categoryIDs = append(categoryIDs, categoryID)
-		}
-
-		posts, err = e.DB.GetPostsByCategory(categoryIDs)
+		posts, err = e.DB.GetPostsByCategory(ids)
 	default:
 		posts, err = e.DB.GetPosts()
 	}
 
 	if err != nil {
 		utils.RenderErrorTemplate(w, 500)
-		return 
+		return
 	}
-
-	view.Posts = posts
 
 	categories, err := e.DB.GetAllCategories()
 	if err != nil {
 		utils.RenderErrorTemplate(w, 500)
-		return
+		return 
 	}
-	view.AllCategories = categories
 
-	// Rendering
-	utils.RenderTemplate(w, "home.html", view)
+	utils.RenderTemplate(w, "home.html", models.HomeView{
+		BaseView: models.BaseView{
+			LoggedIn: userID > 0,
+		},
+		Posts:         posts,
+		AllCategories: categories,
+	})
 }

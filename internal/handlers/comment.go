@@ -7,6 +7,7 @@ import (
 	"strconv"
 )
 
+// CommentHandler processes the submission of new comments, requiring a POST method and a valid post ID
 func (e Env) CommentHandler(w http.ResponseWriter, r *http.Request, userID int) {
 	if r.Method != http.MethodPost {
 		utils.RenderErrorTemplate(w, 405)
