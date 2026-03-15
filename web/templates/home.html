@@ -4,34 +4,41 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Home Page</title>
+    <link rel="stylesheet" href="/static/base.css" />
+    <link rel="stylesheet" href="/static/styles.css" />
   </head>
   <body>
-    <form action="/" method="GET">
-      {{range .AllCategories}}
-      <input type="checkbox" name="category" value="{{.ID}}" />
-      {{.CategoryType}} {{end}}
-      <input type="hidden" name="filter" value="category" />
-      <button type="submit">Filter</button>
-      <a href="/">Reset</a>
-    </form>
-    {{if .LoggedIn}}
-    <a href="/?filter=liked">My Liked Posts</a>
-    <a href="/?filter=posted">My Posts</a>
-    {{end}} {{range .Posts}}
-    <a href="/post/{{.ID}}"><h3>{{.Title}}</h3></a>
-    <p>{{.Content}}</p>
-    {{end}} {{if .LoggedIn}}
-    <form action="/logout" method="POST">
-      <button type="submit">Logout</button>
-    </form>
-    {{end}}
-
-    <nav>
-      {{if .LoggedIn}}
-      <a href="/post">Create a Post</a>
-      {{else}}
-      <a href="/login">Login</a>
-      {{end}}
+    <nav class="navbar">
+      <a href="/">Forum</a>
+      <div>
+        {{if .LoggedIn}}
+        <a href="/post">Create a Post</a>
+        <a href="/?filter=posted">My Posts</a>
+        <form action="/logout" method="POST">
+          <button type="submit" class="btn btn-ghost">Logout</button>
+        </form>
+        {{else}}
+        <a href="/login">Login</a>
+        {{end}}
+      </div>
     </nav>
+    <div class="container">
+      <form class="filter-bar" action="/" method="GET">
+        {{range .AllCategories}}
+        <input type="checkbox" name="category" value="{{.ID}}" />
+        {{.CategoryType}} {{end}}
+        <input type="hidden" name="filter" value="category" />
+        <button type="submit" class="btn btn-primary">Filter</button>
+        <a href="/">Reset</a>
+      </form>
+      {{if .LoggedIn}}
+      <a href="/?filter=liked">My Liked Posts</a>
+      {{end}} {{range .Posts}}
+      <div class="card">
+        <a href="/post/{{.ID}}"><h3>{{.Title}}</h3></a>
+        <p>{{.Content}}</p>
+      </div>
+      {{end}}
+    </div>
   </body>
 </html>

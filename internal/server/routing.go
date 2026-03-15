@@ -9,6 +9,9 @@ import (
 func RegisterRoutes(env handlers.Env) *http.ServeMux {
 	mux := http.NewServeMux()
 
+	// Static file server for serving CSS, images, and other assets
+	mux.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("./web/static/"))))
+
 	// Public routes with session identification
 	mux.HandleFunc("/", env.SessionMiddleware(env.HomeHandler))
 	mux.HandleFunc("/post/", env.SessionMiddleware(env.ViewPostHandler))

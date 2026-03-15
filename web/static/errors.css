@@ -1,0 +1,30 @@
+.error-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: calc(100vh - 60px);
+  flex-direction: column;
+}
+
+.error-page h2 {
+  font-size: 6rem;
+  font-weight: 700;
+  color: #e11d62;
+}
+
+.error-page h3 {
+  color: var(--text-muted);
+  font-size: 1.25rem;
+  margin-top: 0.5rem;
+}
+
+.error-page a {
+  color: var(--navy);
+  text-decoration: none;
+  margin-top: 1.5rem;
+  font-weight: 500;
+}
+
+.error-page a:hover {
+  text-decoration: underline;
+}

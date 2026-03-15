@@ -4,31 +4,49 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Create A Post</title>
+    <link rel="stylesheet" href="/static/base.css" />
+    <link rel="stylesheet" href="/static/styles.css" />
   </head>
   <body>
-    {{if .LoggedIn}}
-    <form action="/logout" method="POST">
-      <button type="submit">Logout</button>
-    </form>
-    {{end}}
+    <nav class="navbar">
+      <a href="/">Forum</a>
+      <div>
+        {{if .LoggedIn}}
+        <a href="/post">Create a Post</a>
 
-    <form action="/post" method="POST">
-      <label for="title">Title</label>
-      <input type="text" id="title" name="title" />
-      <br />
+        <a href="/?filter=posted">My Posts</a>
 
-      <label for="content">Content</label>
-      <input type="content" id="content" name="content" />
-      <br />
+        <form action="/logout" method="POST">
+          <button type="submit" class="btn btn-ghost">Logout</button>
+        </form>
 
-      {{range .AllCategories}}
-      <label for="category">{{.CategoryType}}</label>
-      <input type="checkbox" id="category" name="category" value="{{.ID}}" />
-      <br />
-      {{end}}
+        {{else}}
+        <a href="/login">Login</a>
+        {{end}}
+      </div>
+    </nav>
 
-      <br />
-      <button type="submit">Submit Post</button>
-    </form>
+    <div class="container">
+      <form action="/post" method="POST">
+        <div class="form-group">
+          <label for="title">Title</label>
+          <input type="text" id="title" name="title" maxlength="40" />
+        </div>
+
+        <div class="form-group">
+          <label for="content">Content</label>
+          <textarea id="content" name="content" maxlength="200"></textarea>
+        </div>
+
+        {{range .AllCategories}}
+        <div class="form-group">
+          <label for="category">{{.CategoryType}}</label>
+          <input type="checkbox" id="category" name="category" value="{{.ID}}" />
+        </div>
+        {{end}}
+
+        <button type="submit" class="btn btn-primary">Submit Post</button>
+      </form>
+    </div>
   </body>
 </html>

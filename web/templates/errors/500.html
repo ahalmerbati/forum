@@ -4,9 +4,32 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>500 Page</title>
+    <link rel="stylesheet" href="/static/base.css" />
+    <link rel="stylesheet" href="/static/errors.css" />
   </head>
   <body>
-    <h2>{{.ErrorCode}}</h2>
-    <h3>{{.ErrorText}}</h3>
+    <nav class="navbar">
+      <a href="/">Forum</a>
+      <div>
+        {{if .LoggedIn}}
+        <a href="/post">Create a Post</a>
+
+        <a href="/?filter=posted">My Posts</a>
+
+        <form action="/logout" method="POST">
+          <button type="submit" class="btn btn-ghost">Logout</button>
+        </form>
+
+        {{else}}
+        <a href="/login">Login</a>
+        {{end}}
+      </div>
+    </nav>
+
+    <div class="error-page">
+      <h2>{{.ErrorCode}}</h2>
+      <h3>{{.ErrorText}}</h3>
+      <a href="/">Go back home</a>
+    </div>
   </body>
 </html>
