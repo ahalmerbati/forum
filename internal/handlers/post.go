@@ -139,11 +139,7 @@ func (e Env) ViewPostHandler(w http.ResponseWriter, r *http.Request, userID int)
 
 		commentView.LoggedIn = postView.LoggedIn
 
-		commentView.Username, err = e.DB.GetUsernameByID(comment.UserID)
-		if err != nil {
-			utils.RenderErrorTemplate(w, 500)
-			return
-		}
+		commentView.Username = comment.AuthorName
 
 		postView.Comments = append(postView.Comments, commentView)
 	}
