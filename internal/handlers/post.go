@@ -22,6 +22,13 @@ func (e Env) CreatePostHandler(w http.ResponseWriter, r *http.Request, userID in
 			return
 		}
 
+		username, err := e.DB.GetUsernameByID(userID)
+		if err != nil {
+			utils.RenderErrorTemplate(w, 500)
+			return
+		}
+		postView.Username = username
+
 		utils.RenderTemplate(w, "new-post.html", postView)
 
 	case http.MethodPost:
@@ -143,6 +150,13 @@ func (e Env) ViewPostHandler(w http.ResponseWriter, r *http.Request, userID int)
 
 		postView.Comments = append(postView.Comments, commentView)
 	}
+
+	username, err := e.DB.GetUsernameByID(userID)
+	if err != nil {
+		utils.RenderErrorTemplate(w, 500)
+		return
+	}
+	postView.Username = username
 
 	utils.RenderTemplate(w, "post.html", postView)
 }

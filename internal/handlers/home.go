@@ -55,12 +55,19 @@ func (e Env) HomeHandler(w http.ResponseWriter, r *http.Request, userID int) {
 	categories, err := e.DB.GetAllCategories()
 	if err != nil {
 		utils.RenderErrorTemplate(w, 500)
-		return 
+		return
+	}
+
+	username, err := e.DB.GetUsernameByID(userID)
+	if err != nil {
+		utils.RenderErrorTemplate(w, 500)
+		return
 	}
 
 	utils.RenderTemplate(w, "home.html", models.HomeView{
 		BaseView: models.BaseView{
 			LoggedIn: userID > 0,
+			Username: username,
 		},
 		Posts:         posts,
 		AllCategories: categories,

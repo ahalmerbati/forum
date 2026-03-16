@@ -8,25 +8,11 @@
     <link rel="stylesheet" href="/static/styles.css" />
   </head>
   <body>
-    <nav class="navbar">
-      <a href="/">Forum</a>
-      <div>
-        {{if .LoggedIn}}
-        <a href="/post">Create a Post</a>
-
-        <a href="/?filter=posted">My Posts</a>
-
-        <form action="/logout" method="POST">
-          <button type="submit" class="btn btn-ghost">Logout</button>
-        </form>
-
-        {{else}}
-        <a href="/login">Login</a>
-        {{end}}
-      </div>
-    </nav>
+    {{template "navbar" .}}
 
     <div class="form-card">
+      <h2 class="form-title">Welcome back!</h2>
+      <p class="form-subtitle">Sign in to your account</p>
       <form action="/login" method="POST">
         <div class="form-group">
           <label for="email">Email:</label>
@@ -38,10 +24,15 @@
           <input type="password" id="password" name="password" />
         </div>
 
-        <button type="submit" class="btn btn-primary">Submit</button>
+        <div class="form-footer">
+          <p>
+            New to Forum?
+            <a href="/register">Register now</a>
+          </p>
+          <button type="submit" class="btn btn-primary">Submit</button>
+        </div>
       </form>
-
-      <a href="/register">Create an Account</a>
     </div>
+    {{template "footer" .}}
   </body>
 </html>

@@ -1,6 +1,7 @@
 package handlers
 
 import (
+	"forum/internal/models"
 	"forum/internal/utils"
 	"net/http"
 
@@ -16,7 +17,10 @@ func (e Env) LoginHandler(w http.ResponseWriter, r *http.Request, userID int) {
 			return
 
 		}
-		utils.RenderTemplate(w, "login.html", nil)
+		utils.RenderTemplate(w, "login.html", models.BaseView{
+			LoggedIn: false,
+			Username: "",
+		})
 
 	case http.MethodPost:
 		email := r.FormValue("email")

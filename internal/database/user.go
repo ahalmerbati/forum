@@ -54,3 +54,20 @@ func (db *Database) GetUserByEmail(email string) (*models.User, error) {
 	}
 	return user, nil
 }
+
+// GetUsernameByID retrieves the username associated with the given user ID
+func (db *Database) GetUsernameByID(userID int) (string, error) {
+	row := db.Connection.QueryRow(`SELECT username FROM users WHERE id = ?`, userID)
+
+	var username string
+
+	err := row.Scan(&username)
+
+	if err != nil {
+		if errors.Is(err, sql.ErrNoRows) {
+			return "", nil
+		}
+		return "", fmt.Errorf("database error: %v", err)
+	}
+	return username, nil
+}

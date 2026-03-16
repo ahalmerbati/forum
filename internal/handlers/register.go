@@ -1,6 +1,7 @@
 package handlers
 
 import (
+	"forum/internal/models"
 	"forum/internal/utils"
 	"net/http"
 )
@@ -12,7 +13,10 @@ func (e Env) RegisterHandler(w http.ResponseWriter, r *http.Request, userID int)
 			http.Redirect(w, r, "/", http.StatusSeeOther)
 			return
 		}
-		utils.RenderTemplate(w, "register.html", nil)
+		utils.RenderTemplate(w, "register.html", models.BaseView{
+			LoggedIn: false,
+			Username: "",
+		})
 		return
 	}
 

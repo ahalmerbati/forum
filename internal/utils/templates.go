@@ -16,6 +16,11 @@ var templateCache map[string]*template.Template
 func InitTemplates() error {
 	templateCache = make(map[string]*template.Template)
 
+	partialFiles, err := filepath.Glob("./web/templates/partials/*.html")
+	if err != nil {
+		return err
+	}
+
 	rootFiles, err := filepath.Glob("./web/templates/*.html")
 	if err != nil {
 		return err
@@ -26,7 +31,6 @@ func InitTemplates() error {
 		return err
 	}
 
-	// Combine them all for processing (errors + root files)
 	allFiles := append(rootFiles, errorFiles...)
 
 	for _, file := range allFiles {
@@ -35,13 +39,16 @@ func InitTemplates() error {
 			return err
 		}
 
-		t, err := template.ParseFiles(file)
+		// Parse the page file together with all partials
+		filesToParse := append([]string{file}, partialFiles...)
+		t, err := template.ParseFiles(filesToParse...)
 		if err != nil {
 			return fmt.Errorf("failed to parse %s: %v", name, err)
 		}
 
 		templateCache[name] = t
 	}
+
 	return nil
 }
 

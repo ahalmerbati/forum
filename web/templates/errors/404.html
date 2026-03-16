@@ -8,28 +8,13 @@
     <link rel="stylesheet" href="/static/errors.css" />
   </head>
   <body>
-    <nav class="navbar">
-      <a href="/">Forum</a>
-      <div>
-        {{if .LoggedIn}}
-        <a href="/post">Create a Post</a>
-
-        <a href="/?filter=posted">My Posts</a>
-
-        <form action="/logout" method="POST">
-          <button type="submit" class="btn btn-ghost">Logout</button>
-        </form>
-
-        {{else}}
-        <a href="/login">Login</a>
-        {{end}}
-      </div>
-    </nav>
+    {{template "navbar" .}}
 
     <div class="error-page">
       <h2>{{.ErrorCode}}</h2>
       <h3>{{.ErrorText}}</h3>
       <a href="/">Go back home</a>
     </div>
+    {{template "footer" .}}
   </body>
 </html>

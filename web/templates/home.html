@@ -8,37 +8,37 @@
     <link rel="stylesheet" href="/static/styles.css" />
   </head>
   <body>
-    <nav class="navbar">
-      <a href="/">Forum</a>
-      <div>
-        {{if .LoggedIn}}
-        <a href="/post">Create a Post</a>
-        <a href="/?filter=posted">My Posts</a>
-        <form action="/logout" method="POST">
-          <button type="submit" class="btn btn-ghost">Logout</button>
-        </form>
-        {{else}}
-        <a href="/login">Login</a>
-        {{end}}
-      </div>
-    </nav>
-    <div class="container">
+    {{template "navbar" .}}
+    <div class="filter-wrapper">
       <form class="filter-bar" action="/" method="GET">
-        {{range .AllCategories}}
-        <input type="checkbox" name="category" value="{{.ID}}" />
-        {{.CategoryType}} {{end}}
+        <span class="filter-label-heading">Filter by:</span>
+        <div class="filter-categories">
+          {{range .AllCategories}}
+          <label class="filter-chip">
+            <input type="checkbox" name="category" value="{{.ID}}" hidden />
+            {{.CategoryType}}
+          </label>
+          {{end}}
+        </div>
         <input type="hidden" name="filter" value="category" />
-        <button type="submit" class="btn btn-primary">Filter</button>
-        <a href="/">Reset</a>
+        <div class="filter-actions">
+          <button type="submit" class="btn btn-filter">Apply</button>
+          <a href="/" class="btn btn-filter-reset">Reset</a>
+        </div>
       </form>
-      {{if .LoggedIn}}
-      <a href="/?filter=liked">My Liked Posts</a>
-      {{end}} {{range .Posts}}
+    </div>
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Recent Posts</h2>
+      </div>
+      {{range .Posts}}
       <div class="card">
-        <a href="/post/{{.ID}}"><h3>{{.Title}}</h3></a>
+        <a href="/post/{{.ID}}"></a>
+        <h3>{{.Title}}</h3>
         <p>{{.Content}}</p>
       </div>
       {{end}}
     </div>
+    {{template "footer" .}}
   </body>
 </html>
