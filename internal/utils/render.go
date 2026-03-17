@@ -75,8 +75,6 @@ func RenderErrorTemplate(w http.ResponseWriter, statusCode, userID int) {
 	switch statusCode {
 	case 400:
 		message = "Something went wrong with your request. Please check and try again."
-	case 401:
-		message = "You need to be logged in to access this page."
 	case 404:
 		message = "The page you're looking for doesn't exist. It may have been moved."
 	case 405:
@@ -101,15 +99,25 @@ func RenderErrorTemplate(w http.ResponseWriter, statusCode, userID int) {
 	RenderTemplate(w, "errors/error.html", e)
 }
 
-
 // RenderAuthError provides a specialized rendering path for authentication pages to display errors while preserving user input
-func RenderAuthError(w http.ResponseWriter, templateName string, errMsg string, username string, email string) {
-    RenderTemplate(w, templateName, models.RegisterView{
-        BaseView: models.BaseView{
-            LoggedIn:     false,
-            ErrorMessage: errMsg,
-        },
-        UsernameValue: username,
-        EmailValue:    email,
-    })
+func RenderRegisterError(w http.ResponseWriter, templateName string, errMsg string, username string, email string) {
+	RenderTemplate(w, templateName, models.RegisterView{
+		BaseView: models.BaseView{
+			LoggedIn:     false,
+			ErrorMessage: errMsg,
+		},
+		UsernameValue: username,
+		EmailValue:    email,
+	})
+}
+
+// RenderLoginError re-renders the login page with an error message and preserves the identifier input
+func RenderLoginError(w http.ResponseWriter, errMsg string, identifier string) {
+	RenderTemplate(w, "login.html", models.LoginView{
+		BaseView: models.BaseView{
+			LoggedIn:     false,
+			ErrorMessage: errMsg,
+		},
+		IdentifierValue: identifier,
+	})
 }

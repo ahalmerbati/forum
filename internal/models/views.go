@@ -4,9 +4,9 @@ import "time"
 
 // BaseView contains common data fields shared across most page templates, such as authentication status
 type BaseView struct {
-	LoggedIn    bool
-	Username    string
-	ShowWelcome bool
+	LoggedIn     bool
+	Username     string
+	ShowWelcome  bool
 	ErrorMessage string
 }
 
@@ -35,7 +35,7 @@ type ErrorView struct {
 	BaseView
 	ErrorCode int
 	ErrorText string
-	Message string
+	Message   string
 }
 
 // CommentView represents a flattened version of a comment specifically formatted for display in templates
@@ -48,9 +48,15 @@ type CommentView struct {
 	DislikeCount int
 }
 
-// RegisterView represents 
+// RegisterView provides the specific fields needed to repopulate the register form upon authentication failure
 type RegisterView struct {
-    BaseView
-    UsernameValue string
-    EmailValue    string
+	BaseView
+	UsernameValue string
+	EmailValue    string
+}
+
+// LoginView provides the specific fields needed to repopulate the login form upon authentication failure
+type LoginView struct {
+	BaseView
+	IdentifierValue string
 }

@@ -1,7 +1,6 @@
 package handlers
 
 import (
-	"forum/internal/models"
 	"forum/internal/utils"
 	"net/http"
 
@@ -22,10 +21,7 @@ func (e Env) LoginHandler(w http.ResponseWriter, r *http.Request, userID int) {
 			return
 
 		}
-		utils.RenderTemplate(w, "login.html", models.BaseView{
-			LoggedIn: false,
-			Username: "",
-		})
+		utils.RenderLoginError(w, "", "")
 
 	case http.MethodPost:
 		email := r.FormValue("email")
@@ -34,12 +30,12 @@ func (e Env) LoginHandler(w http.ResponseWriter, r *http.Request, userID int) {
 		// Identity verification
 		user, err := e.DB.GetUserByEmail(email)
 		if user == nil || err != nil {
-			utils.RenderErrorTemplate(w, 401, userID)
+			utils.RenderLoginError(w, "Invalid email or password.", email)
 			return
 		}
 
 		if bcrypt.CompareHashAndPassword([]byte(user.PasswordHash), []byte(password)) != nil {
-			utils.RenderErrorTemplate(w, 401, userID)
+			utils.RenderLoginError(w, "Invalid email or password.", email)
 			return
 		}
 
