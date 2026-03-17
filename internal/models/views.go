@@ -34,6 +34,7 @@ type ErrorView struct {
 	BaseView
 	ErrorCode int
 	ErrorText string
+	Message string
 }
 
 // CommentView represents a flattened version of a comment specifically formatted for display in templates

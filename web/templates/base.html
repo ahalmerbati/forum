@@ -6,7 +6,7 @@
   </a>
 
   <div class="nav-links">
-    {{if .LoggedIn}} {{/* Only show this if ShowWelcome is explicitly true */}} {{if .ShowWelcome}}
+    {{if .LoggedIn}} {{if .ShowWelcome}}
     <span>Welcome, {{.Username}}!</span>
     {{end}}
     <a href="/post">Create Post</a>

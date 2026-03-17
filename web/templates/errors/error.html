@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>404 - Not Found</title>
+    <title>{{.ErrorCode}} - {{.ErrorText}}</title>
     <link rel="stylesheet" href="/static/base.css" />
     <link rel="stylesheet" href="/static/errors.css" />
   </head>
@@ -12,19 +12,17 @@
     <div class="error-page">
       <div class="error-card">
         <div class="error-stripe">
-          <h2 class="error-code">404: NOT FOUND</h2>
+          <h2 class="error-code">{{.ErrorCode}}: {{.ErrorText}}</h2>
         </div>
         <div class="error-body">
-          <div class="error-body-inner">
-            <div class="error-body-text">
-              <p class="error-desc">The page you're looking for doesn't exist. It may have been moved or deleted.</p>
-              <a href="/" class="btn-home">Take me home</a>
+          <div class="error-content-stack">
+            <div class="error-gif-container">
+              <img src="/static/images/{{.ErrorCode}}.gif" alt="error" class="error-gif" />
             </div>
-            <div class="error-right">
-              <div class="error-gif-container">
-                <img src="/static/images/404.gif" alt="error" class="error-gif" />
-              </div>
-            </div>
+
+            <p class="error-desc">{{.Message}}</p>
+
+            <a href="/" class="btn-home">Take me home</a>
           </div>
         </div>
       </div>

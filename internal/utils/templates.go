@@ -20,32 +20,27 @@ func InitTemplates() error {
 		"TimeAgo": TimeAgo,
 	}
 
-	partialFiles, err := filepath.Glob("./web/templates/partials/*.html")
+	baseFile := "./web/templates/base.html"
+
+	pages, err := filepath.Glob("./web/templates/*.html")
 	if err != nil {
 		return err
 	}
 
-	rootFiles, err := filepath.Glob("./web/templates/*.html")
-	if err != nil {
-		return err
-	}
+	pages = append(pages, "./web/templates/errors/error.html")
 
-	errorFiles, err := filepath.Glob("./web/templates/errors/*.html")
-	if err != nil {
-		return err
-	}
+	for _, file := range pages {
+		if filepath.Base(file) == "base.html" {
+			continue
+		}
 
-	allFiles := append(rootFiles, errorFiles...)
-
-	for _, file := range allFiles {
 		name, err := filepath.Rel("./web/templates", file)
 		if err != nil {
 			return err
 		}
 
-		// Parse the page file together with all partials
-		filesToParse := append([]string{file}, partialFiles...)
-		t, err := template.New(filepath.Base(file)).Funcs(funcMap).ParseFiles(filesToParse...)
+		// Parse the page + the base layout together
+		t, err := template.New(filepath.Base(file)).Funcs(funcMap).ParseFiles(file, baseFile)
 		if err != nil {
 			return fmt.Errorf("failed to parse %s: %v", name, err)
 		}
@@ -67,7 +62,7 @@ func RenderTemplate(w http.ResponseWriter, templateName string, data any) {
 
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 
-	err := t.Execute(w, data)
+	err := t.ExecuteTemplate(w, filepath.Base(templateName), data)
 	if err != nil {
 		log.Printf("Error executing template %s: %v", templateName, err)
 	}
@@ -75,18 +70,33 @@ func RenderTemplate(w http.ResponseWriter, templateName string, data any) {
 
 // RenderErrorTemplate generates a standardized error page based on the provided HTTP status code
 func RenderErrorTemplate(w http.ResponseWriter, statusCode, userID int) {
+	var message string
+
+	switch statusCode {
+	case 400:
+		message = "Something went wrong with your request. Please check and try again."
+	case 401:
+		message = "You need to be logged in to access this page."
+	case 404:
+		message = "The page you're looking for doesn't exist. It may have been moved."
+	case 405:
+		message = "That method isn't allowed here. Please try a different request."
+	case 500:
+		message = "Oops! Our servers are having a bit of a meltdown. We're working on fixing it."
+	default:
+		message = "An unexpected error occurred."
+	}
+
 	e := models.ErrorView{
 		BaseView: models.BaseView{
 			LoggedIn: userID > 0,
-			Username: "",
 		},
 		ErrorCode: statusCode,
 		ErrorText: http.StatusText(statusCode),
+		Message:   message,
 	}
 
-	w.WriteHeader(e.ErrorCode)
+	w.WriteHeader(statusCode)
 
-	path := fmt.Sprintf("errors/%d.html", e.ErrorCode)
-
-	RenderTemplate(w, path, e)
+	RenderTemplate(w, "errors/error.html", e)
 }

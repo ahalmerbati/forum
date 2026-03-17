@@ -2,6 +2,7 @@ package server
 
 import (
 	"forum/internal/handlers"
+	"forum/internal/utils"
 	"net/http"
 )
 
@@ -12,6 +13,9 @@ func RegisterRoutes(env handlers.Env) *http.ServeMux {
 	// Static file server for serving CSS, images, and other assets
 	mux.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("./web/static/"))))
 
+	mux.HandleFunc("/test500", func(w http.ResponseWriter, r *http.Request) {
+        utils.RenderErrorTemplate(w, 500, 0)
+    })
 	// Public routes with session identification
 	mux.HandleFunc("/", env.SessionMiddleware(env.HomeHandler))
 	mux.HandleFunc("/post/", env.SessionMiddleware(env.ViewPostHandler))
@@ -24,6 +28,7 @@ func RegisterRoutes(env handlers.Env) *http.ServeMux {
 	mux.HandleFunc("/comment", env.AuthMiddleware(env.CommentHandler))
 	mux.HandleFunc("/post-like", env.AuthMiddleware(env.PostLikeHandler))
 	mux.HandleFunc("/comment-like", env.AuthMiddleware(env.CommentLikeHandler))
+
 
 	return mux
 }
