@@ -9,13 +9,13 @@ import (
 // ValidateUsername checks if the username meets length requirements and consists of printable ASCII characters
 func ValidateUsername(username string) error {
 	if len(username) < 4 || len(username) > 20 {
-		return fmt.Errorf("length of username must be between 4 and 20 characters")
+		return fmt.Errorf("Username must be between 4 and 20 characters")
 	}
 
 	for i := 0; i < len(username); i++ {
 		char := username[i]
 		if char < 32 || char > 126 {
-			return fmt.Errorf("username can only contain printable ASCII characters")
+			return fmt.Errorf("Username can only contain printable characters")
 		}
 	}
 	return nil
@@ -25,11 +25,11 @@ func ValidateUsername(username string) error {
 func ValidateEmail(email string) error {
 	address, err := mail.ParseAddress(email)
 	if err != nil {
-		return fmt.Errorf("invalid email format")
+		return fmt.Errorf("Invalid email format")
 	}
 
 	if address.Address != email {
-		return fmt.Errorf("email must not contain a display name or extra characters")
+		return fmt.Errorf("Email must not contain a display name or extra characters")
 	}
 	return nil
 }
@@ -37,7 +37,7 @@ func ValidateEmail(email string) error {
 // ValidatePassword enforces security rules including length, character variety, and special character requirements
 func ValidatePassword(password string) error {
 	if len(password) < 8 || len(password) > 20 {
-		return fmt.Errorf("password length must be between 8 and 20 characters")
+		return fmt.Errorf("Password length must be between 8 and 20 characters")
 	}
 
 	var (
@@ -49,7 +49,7 @@ func ValidatePassword(password string) error {
 	for i := 0; i < len(password); i++ {
 		char := password[i]
 		if char < 32 || char > 126 {
-			return fmt.Errorf("password can only contain printable ASCII characters")
+			return fmt.Errorf("Password can only contain printable characters")
 		}
 
 		if char >= 'a' && char <= 'z' {

@@ -100,3 +100,16 @@ func RenderErrorTemplate(w http.ResponseWriter, statusCode, userID int) {
 
 	RenderTemplate(w, "errors/error.html", e)
 }
+
+
+// RenderAuthError provides a specialized rendering path for authentication pages to display errors while preserving user input
+func RenderAuthError(w http.ResponseWriter, templateName string, errMsg string, username string, email string) {
+    RenderTemplate(w, templateName, models.RegisterView{
+        BaseView: models.BaseView{
+            LoggedIn:     false,
+            ErrorMessage: errMsg,
+        },
+        UsernameValue: username,
+        EmailValue:    email,
+    })
+}

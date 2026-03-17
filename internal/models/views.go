@@ -7,6 +7,7 @@ type BaseView struct {
 	LoggedIn    bool
 	Username    string
 	ShowWelcome bool
+	ErrorMessage string
 }
 
 // HomeView represents the data required to render the main forum landing page, including filtered posts
@@ -45,4 +46,11 @@ type CommentView struct {
 	CreatedAt    time.Time
 	LikeCount    int
 	DislikeCount int
+}
+
+// RegisterView represents 
+type RegisterView struct {
+    BaseView
+    UsernameValue string
+    EmailValue    string
 }

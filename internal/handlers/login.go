@@ -14,7 +14,7 @@ func (e Env) LoginHandler(w http.ResponseWriter, r *http.Request, userID int) {
 		utils.RenderErrorTemplate(w, 404, userID)
 		return
 	}
-	
+
 	switch r.Method {
 	case http.MethodGet:
 		if userID > 0 {

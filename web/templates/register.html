@@ -10,39 +10,74 @@
   <body>
     {{template "navbar" .}}
 
-    <div class="form-card">
-      <h2 class="form-title">Create an account</h2>
-      <p class="form-subtitle">Join the forum today</p>
-      <form action="/register" method="POST">
-        <div class="form-group">
-          <label for="username">Username:</label>
-          <input type="text" id="username" name="username" />
+    <div class="container auth-container">
+      <div style="width: 100%">
+        <div class="section-header">
+          <h2 class="section-title">JOIN THE COMMUNITY</h2>
         </div>
 
-        <div class="form-group">
-          <label for="email">Email:</label>
-          <input type="email" id="email" name="email" />
-        </div>
+        <div class="form-card auth-card">
+          <div class="card-internal-header">
+            <h2 class="internal-title">Create Account</h2>
+            <p class="internal-subtitle">Fill in the details below to get started</p>
+          </div>
 
-        <div class="form-group">
-          <label for="password">Password:</label>
-          <input type="password" id="password" name="password" />
-        </div>
+          {{if .ErrorMessage}}
+          <div class="error-banner">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="8" x2="12" y2="12" />
+              <line x1="12" y1="16" x2="12.01" y2="16" />
+            </svg>
+            <span>{{.ErrorMessage}}</span>
+          </div>
+          {{end}}
 
-        <div class="form-group">
-          <label for="confirm_password">Confirm Password:</label>
-          <input type="password" id="confirm_password" name="confirm_password" />
-        </div>
+          <form action="/register" method="POST">
+            <div class="form-group">
+              <label for="username">Username</label>
+              <input type="text" id="username" name="username" placeholder="mario" value="{{.UsernameValue}}" />
+            </div>
 
-        <div class="form-footer">
-          <p>
-            Already have an account?
-            <a href="/login">Sign in</a>
-          </p>
-          <button type="submit" class="btn btn-primary">Submit</button>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="name@example.com" value="{{.EmailValue}}" />
+            </div>
+
+            <div class="form-group">
+              <label for="password">Password</label>
+              <input type="password" id="password" name="password" placeholder="••••••••" />
+            </div>
+
+            <div class="form-group">
+              <label for="confirm_password">Confirm Password</label>
+              <input type="password" id="confirm_password" name="confirm_password" placeholder="••••••••" />
+            </div>
+
+            <div class="auth-footer">
+              <p>
+                Already have an account?
+                <a href="/login">Login</a>
+              </p>
+            </div>
+
+            <div class="form-actions-centered">
+              <button type="submit" class="btn-submit-post">Create Account</button>
+            </div>
+          </form>
         </div>
-      </form>
+      </div>
     </div>
+
     {{template "footer" .}}
   </body>
 </html>

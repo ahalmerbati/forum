@@ -11,104 +11,106 @@
     {{template "navbar" .}}
 
     <div class="container">
-      <article class="post-detail-section">
-        <div class="card-categories">
-          {{range .PostCategories}}
-          <span class="category-tag">{{.CategoryType}}</span>
-          {{end}}
-        </div>
-
-        <h2 class="post-full-title">{{.Post.Title}}</h2>
-
-        <div class="post-meta post-meta-spaced">
-          <span class="meta-author">@{{.Post.AuthorName}}</span>
-          <span class="meta-dot">•</span>
-          <span class="meta-time">{{TimeAgo .Post.CreatedAt}}</span>
-        </div>
-
-        <div class="post-full-content">
-          <p>{{.Post.Content}}</p>
-        </div>
-
-        <div class="post-interaction-bar">
-          {{if .LoggedIn}}
-          <form action="/post-like" method="POST" class="vote-group">
-            <input type="hidden" name="postID" value="{{.Post.ID}}" />
-            <button type="submit" name="value" value="1" class="btn-vote">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round">
-                <path d="M7 10v12" />
-                <path
-                  d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2h0a3.13 3.13 0 0 1 3 3.88Z" />
-              </svg>
-              <span>{{.LikeCount}}</span>
-            </button>
-            <button type="submit" name="value" value="-1" class="btn-vote">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round">
-                <path d="M17 14V2" />
-                <path
-                  d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22h0a3.13 3.13 0 0 1-3-3.88Z" />
-              </svg>
-              <span>{{.DislikeCount}}</span>
-            </button>
-          </form>
-          {{else}}
-          <div class="vote-display">
-            <div class="vote-item">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round">
-                <path d="M7 10v12" />
-                <path
-                  d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2h0a3.13 3.13 0 0 1 3 3.88Z" />
-              </svg>
-              <span>{{.LikeCount}}</span>
-            </div>
-            <div class="vote-item">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round">
-                <path d="M17 14V2" />
-                <path
-                  d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22h0a3.13 3.13 0 0 1-3-3.88Z" />
-              </svg>
-              <span>{{.DislikeCount}}</span>
-            </div>
+      <div class="post-body-card">
+        <article class="post-detail-section">
+          <div class="card-categories">
+            {{range .PostCategories}}
+            <span class="category-tag">{{.CategoryType}}</span>
+            {{end}}
           </div>
-          {{end}}
-        </div>
-      </article>
+
+          <h2 class="post-full-title">{{.Post.Title}}</h2>
+
+          <div class="post-meta post-meta-spaced">
+            <span class="meta-author">@{{.Post.AuthorName}}</span>
+            <span class="meta-dot">•</span>
+            <span class="meta-time">{{TimeAgo .Post.CreatedAt}}</span>
+          </div>
+
+          <div class="post-full-content">
+            <p>{{.Post.Content}}</p>
+          </div>
+
+          <div class="post-interaction-bar">
+            {{if .LoggedIn}}
+            <form action="/post-like" method="POST" class="vote-group">
+              <input type="hidden" name="postID" value="{{.Post.ID}}" />
+              <button type="submit" name="value" value="1" class="btn-vote">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M7 10v12" />
+                  <path
+                    d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2h0a3.13 3.13 0 0 1 3 3.88Z" />
+                </svg>
+                <span>{{.LikeCount}}</span>
+              </button>
+              <button type="submit" name="value" value="-1" class="btn-vote">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M17 14V2" />
+                  <path
+                    d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22h0a3.13 3.13 0 0 1-3-3.88Z" />
+                </svg>
+                <span>{{.DislikeCount}}</span>
+              </button>
+            </form>
+            {{else}}
+            <div class="vote-display">
+              <div class="vote-item">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M7 10v12" />
+                  <path
+                    d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2h0a3.13 3.13 0 0 1 3 3.88Z" />
+                </svg>
+                <span>{{.LikeCount}}</span>
+              </div>
+              <div class="vote-item">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path d="M17 14V2" />
+                  <path
+                    d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79-1.11L12 22h0a3.13 3.13 0 0 1-3-3.88Z" />
+                </svg>
+                <span>{{.DislikeCount}}</span>
+              </div>
+            </div>
+            {{end}}
+          </div>
+        </article>
+      </div>
 
       <div class="section-header post-page-header">
         <h3 class="section-title">Discussion</h3>
@@ -116,14 +118,36 @@
 
       {{if .LoggedIn}}
       <div class="comment-box">
-        <form action="/comment" method="POST" class="form-group">
+        <form action="/comment" method="POST" class="comment-form-container">
           <textarea id="content" name="content" placeholder="Write a comment..." required class="comment-textarea"></textarea>
           <input type="hidden" name="postID" value="{{.Post.ID}}" />
-          <button type="submit" class="btn-filter btn-comment-submit">Post Comment</button>
+          <div class="comment-submit-wrapper">
+            <button type="submit" class="btn-filter btn-comment-submit">Post Comment</button>
+          </div>
         </form>
       </div>
       {{else}}
-      <p class="form-subtitle text-left">Please log in to join the conversation.</p>
+      <div class="login-notice">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+          <polyline points="10 17 15 12 10 7" />
+          <line x1="15" y1="12" x2="3" y2="12" />
+        </svg>
+        <p>
+          Join the conversation!
+          <a href="/login">Log in</a>
+          to post a comment.
+        </p>
+      </div>
       {{end}}
 
       <div class="comments-list">
@@ -208,7 +232,7 @@
                   stroke-linejoin="round">
                   <path d="M17 14V2" />
                   <path
-                    d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22h0a3.13 3.13 0 0 1-3-3.88Z" />
+                    d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79-1.11L12 22h0a3.13 3.13 0 0 1-3-3.88Z" />
                 </svg>
                 <span>{{.DislikeCount}}</span>
               </div>
@@ -217,7 +241,9 @@
           </div>
         </div>
         {{else}}
-        <p class="form-subtitle text-left">No comments yet.</p>
+        <div class="no-comments">
+          <p>No comments yet. Be the first to share your thoughts!</p>
+        </div>
         {{end}}
       </div>
     </div>

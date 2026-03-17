@@ -1,7 +1,6 @@
 package handlers
 
 import (
-	"forum/internal/models"
 	"forum/internal/utils"
 	"net/http"
 )
@@ -18,40 +17,42 @@ func (e Env) RegisterHandler(w http.ResponseWriter, r *http.Request, userID int)
 			http.Redirect(w, r, "/", http.StatusSeeOther)
 			return
 		}
-		utils.RenderTemplate(w, "register.html", models.BaseView{
-			LoggedIn: false,
-			Username: "",
-		})
+		utils.RenderAuthError(w, "register.html", "", "", "")
 		return
 	}
 
-	username, email, password := r.FormValue("username"), r.FormValue("email"), r.FormValue("password")
+	username, email, password, confirm := r.FormValue("username"), r.FormValue("email"), r.FormValue("password"), r.FormValue("confirm_password")
 
-	if password != r.FormValue("confirm_password") {
-		utils.RenderErrorTemplate(w, 400, userID)
+	if username == "" || email == "" || password == "" {
+		utils.RenderAuthError(w, "register.html", "Please fill in all fields!", username, email)
+		return
+	}
+
+	if password != confirm {
+		utils.RenderAuthError(w, "register.html", "Passwords do not match!", username, email)
 		return
 	}
 
 	err := utils.ValidateUsername(username)
 	if err != nil {
-		utils.RenderErrorTemplate(w, 400, userID)
+		utils.RenderAuthError(w, "register.html", err.Error(), username, email)
 		return
 	}
 	err = utils.ValidateEmail(email)
 	if err != nil {
-		utils.RenderErrorTemplate(w, 400, userID)
+		utils.RenderAuthError(w, "register.html", "Invalid email format.", username, email)
 		return
 	}
 
 	err = utils.ValidatePassword(password)
 	if err != nil {
-		utils.RenderErrorTemplate(w, 400, userID)
+		utils.RenderAuthError(w, "register.html", err.Error(), username, email)
 		return
 	}
 
 	err = e.DB.CreateUser(username, email, password)
 	if err != nil {
-		utils.RenderErrorTemplate(w, 400, userID)
+		utils.RenderAuthError(w, "register.html", "Username or Email already exists.", username, email)
 		return
 	}
 
