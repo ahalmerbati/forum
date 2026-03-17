@@ -56,7 +56,7 @@ func RenderTemplate(w http.ResponseWriter, templateName string, data any) {
 	t, ok := templateCache[templateName]
 	if !ok {
 		log.Printf("Template %s not found in cache", templateName)
-		http.Error(w, "Internal server error", http.StatusInternalServerError)
+		renderFallbackError(w, http.StatusInternalServerError)
 		return
 	}
 
@@ -65,6 +65,44 @@ func RenderTemplate(w http.ResponseWriter, templateName string, data any) {
 	err := t.ExecuteTemplate(w, filepath.Base(templateName), data)
 	if err != nil {
 		log.Printf("Error executing template %s: %v", templateName, err)
+		renderFallbackError(w, http.StatusInternalServerError)
+	}
+}
+
+// renderFallbackError renders the error template directly to avoid recursion
+func renderFallbackError(w http.ResponseWriter, statusCode int) {
+	t, ok := templateCache["errors/error.html"]
+	if !ok {
+		log.Printf("Error template not found in cache - falling back to plain response")
+		http.Error(w, http.StatusText(statusCode), statusCode)
+		return
+	}
+
+	var message string
+	switch statusCode {
+	case 400:
+		message = "Something went wrong with your request. Please check and try again."
+	case 404:
+		message = "The page you're looking for doesn't exist. It may have been moved."
+	case 405:
+		message = "That method isn't allowed here. Please try a different request."
+	default:
+		message = "Oops! Our servers are having a bit of a meltdown. We're working on fixing it."
+	}
+
+	e := models.ErrorView{
+		BaseView:  models.BaseView{LoggedIn: false},
+		ErrorCode: statusCode,
+		ErrorText: http.StatusText(statusCode),
+		Message:   message,
+	}
+
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	w.WriteHeader(statusCode)
+	err := t.ExecuteTemplate(w, "error.html", e)
+	if err != nil {
+		log.Printf("Error executing error template: %v", err)
+		http.Error(w, http.StatusText(statusCode), statusCode)
 	}
 }
 

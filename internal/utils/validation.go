@@ -8,6 +8,10 @@ import (
 
 // ValidateUsername checks if the username meets length requirements and consists of printable ASCII characters
 func ValidateUsername(username string) error {
+	if len(strings.TrimSpace(username)) == 0 {
+		return fmt.Errorf("Username cannot be blank or whitespace only")
+	}
+
 	if len(username) < 4 || len(username) > 20 {
 		return fmt.Errorf("Username must be between 4 and 20 characters")
 	}

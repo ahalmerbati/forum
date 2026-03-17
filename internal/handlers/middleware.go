@@ -1,12 +1,19 @@
 package handlers
 
-import "net/http"
+import (
+	"forum/internal/utils"
+	"net/http"
+)
 
 // AuthMiddleware restricts access to authenticated users only, redirecting guest users to the login page
 func (e Env) AuthMiddleware(next AuthenticatedHandler) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		cookie, err := r.Cookie("forum_session")
 		if err != nil {
+			if r.Method != http.MethodGet {
+				utils.RenderErrorTemplate(w, 405, 0)
+				return
+			}
 			http.Redirect(w, r, "/login", http.StatusSeeOther)
 			return
 		}
@@ -17,10 +24,14 @@ func (e Env) AuthMiddleware(next AuthenticatedHandler) http.HandlerFunc {
 				Name:   "forum_session",
 				MaxAge: -1,
 			})
+			if r.Method != http.MethodGet {
+				utils.RenderErrorTemplate(w, 405, 0)
+				return
+			}
 			http.Redirect(w, r, "/login", http.StatusSeeOther)
 			return
 		}
-		// Pass the userID to the handler
+
 		next(w, r, userID)
 	}
 }

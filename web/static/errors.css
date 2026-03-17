@@ -110,11 +110,82 @@
   filter: brightness(1.1);
 }
 
-@media (max-width: 768px) {
-  .error-card {
-    max-width: 100%;
+/* =========================================
+   Tablet — max-width: 1024px
+   ========================================= */
+@media (max-width: 1024px) {
+  .error-page {
+    padding: 2rem 1.5rem;
   }
+
+  .error-card {
+    max-width: 600px;
+  }
+
+  .error-code {
+    font-size: 2.1rem;
+  }
+
+  .error-gif-container {
+    max-width: 280px;
+  }
+
   .error-desc {
-    font-size: 1.1rem;
+    font-size: 1.15rem;
+  }
+}
+
+/* =========================================
+   Mobile — max-width: 768px
+   ========================================= */
+@media (max-width: 768px) {
+  .error-page {
+    padding: 1.5rem 1rem;
+    align-items: flex-start;
+    padding-top: 2.5rem;
+  }
+
+  .error-card {
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.09);
+  }
+
+  .error-stripe {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .error-code {
+    font-size: 1.6rem;
+    letter-spacing: -0.5px;
+  }
+
+  .error-body {
+    padding: 1.75rem 1.25rem;
+  }
+
+  .error-content-stack {
+    gap: 1.1rem;
+  }
+
+  .error-gif-container {
+    max-width: 240px;
+    border-radius: 8px;
+  }
+
+  .error-gif-container:hover {
+    transform: none;
+  }
+
+  .error-desc {
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+
+  .btn-home {
+    padding: 0.85rem 1.75rem;
+    font-size: 0.95rem;
+    border-radius: 8px;
+    width: 100%;
+    text-align: center;
   }
 }
