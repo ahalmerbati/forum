@@ -16,6 +16,10 @@ var templateCache map[string]*template.Template
 func InitTemplates() error {
 	templateCache = make(map[string]*template.Template)
 
+	funcMap := template.FuncMap{
+		"TimeAgo": TimeAgo,
+	}
+
 	partialFiles, err := filepath.Glob("./web/templates/partials/*.html")
 	if err != nil {
 		return err
@@ -41,7 +45,7 @@ func InitTemplates() error {
 
 		// Parse the page file together with all partials
 		filesToParse := append([]string{file}, partialFiles...)
-		t, err := template.ParseFiles(filesToParse...)
+		t, err := template.New(filepath.Base(file)).Funcs(funcMap).ParseFiles(filesToParse...)
 		if err != nil {
 			return fmt.Errorf("failed to parse %s: %v", name, err)
 		}
@@ -65,15 +69,16 @@ func RenderTemplate(w http.ResponseWriter, templateName string, data any) {
 
 	err := t.Execute(w, data)
 	if err != nil {
-		log.Println("Error executing template %s: %v", templateName, err)
+		log.Printf("Error executing template %s: %v", templateName, err)
 	}
 }
 
 // RenderErrorTemplate generates a standardized error page based on the provided HTTP status code
-func RenderErrorTemplate(w http.ResponseWriter, statusCode int) {
+func RenderErrorTemplate(w http.ResponseWriter, statusCode, userID int) {
 	e := models.ErrorView{
 		BaseView: models.BaseView{
-			LoggedIn: false,
+			LoggedIn: userID > 0,
+			Username: "",
 		},
 		ErrorCode: statusCode,
 		ErrorText: http.StatusText(statusCode),

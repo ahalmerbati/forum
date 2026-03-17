@@ -6,9 +6,10 @@
   </a>
 
   <div class="nav-links">
-    {{if .LoggedIn}}
+    {{if .LoggedIn}} {{/* Only show this if ShowWelcome is explicitly true */}} {{if .ShowWelcome}}
     <span>Welcome, {{.Username}}!</span>
-    <a href="/post">New Post</a>
+    {{end}}
+    <a href="/post">Create Post</a>
     <a href="/?filter=posted">My Posts</a>
     <a href="/?filter=liked">Liked Posts</a>
     <form action="/logout" method="POST">

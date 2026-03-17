@@ -1,9 +1,12 @@
 package models
 
+import "time"
+
 // BaseView contains common data fields shared across most page templates, such as authentication status
 type BaseView struct {
-	LoggedIn bool
-	Username string
+	LoggedIn    bool
+	Username    string
+	ShowWelcome bool
 }
 
 // HomeView represents the data required to render the main forum landing page, including filtered posts
@@ -11,6 +14,7 @@ type HomeView struct {
 	BaseView
 	Posts         []*Post
 	AllCategories []*Category
+	PageTitle     string
 }
 
 // PostView contains the detailed data for a single post page, including its comments and reaction counts
@@ -22,6 +26,7 @@ type PostView struct {
 	DislikeCount   int
 	AllCategories  []*Category
 	PostCategories []*Category
+	PageTitle      string
 }
 
 // ErrorView provides the necessary context for rendering custom error pages with specific status codes
@@ -33,11 +38,10 @@ type ErrorView struct {
 
 // CommentView represents a flattened version of a comment specifically formatted for display in templates
 type CommentView struct {
-	BaseView
 	ID           int
 	Username     string
 	Content      string
-	CreatedAt    string
+	CreatedAt    time.Time
 	LikeCount    int
 	DislikeCount int
 }

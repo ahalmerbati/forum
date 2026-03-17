@@ -49,6 +49,12 @@ func (db *Database) GetPosts() ([]*models.Post, error) {
 		if err != nil {
 			return nil, fmt.Errorf("failed to scan post: %v", err)
 		}
+
+		categories, err := db.GetPostCategory(post.ID)
+		if err == nil {
+			post.Categories = categories
+		}
+
 		posts = append(posts, post)
 	}
 

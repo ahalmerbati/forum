@@ -31,10 +31,10 @@ func (e Env) SessionMiddleware(next AuthenticatedHandler) http.HandlerFunc {
 		cookie, err := r.Cookie("forum_session")
 		if err != nil {
 			next(w, r, 0)
-			return 
+			return
 		}
 
-		userID, err := e.DB.GetUserIDFromSession(cookie.Value) 
+		userID, err := e.DB.GetUserIDFromSession(cookie.Value)
 		if err != nil || userID <= 0 {
 			http.SetCookie(w, &http.Cookie{
 				Name:   "forum_session",

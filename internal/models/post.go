@@ -12,4 +12,5 @@ type Post struct {
     CreatedAt  time.Time
     UserID     int
     AuthorName string 
+    Categories []*Category
 }
