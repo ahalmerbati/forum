@@ -258,7 +258,7 @@
 }
 
 /* =========================================
-   Filter Bar (Restored Core Layout)
+   Filter Bar
    ========================================= */
 .filter-wrapper {
   padding: 2rem 2rem 0 2rem;
@@ -403,7 +403,6 @@
   color: var(--text-muted);
 }
 
-/* Updated Inputs with Interactions */
 .form-group input,
 .form-group textarea {
   width: 100%;
@@ -421,7 +420,6 @@
   resize: vertical;
 }
 
-/* Interaction: Moves up slightly and glows on focus */
 .form-group input:focus,
 .form-group textarea:focus {
   border-color: var(--navy);
@@ -496,7 +494,6 @@
   margin-top: 2rem;
 }
 
-/* Updated Submit Button with Float Effect */
 .btn-submit-post {
   padding: 1rem 3rem;
   font-size: 1.1rem;

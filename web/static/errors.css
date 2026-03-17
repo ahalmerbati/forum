@@ -32,7 +32,7 @@
 
 .error-stripe {
   width: 100%;
-  background: linear-gradient(135deg, var(--navy), #1a2a4a); /* Use your navy for consistency */
+  background: linear-gradient(135deg, var(--navy), #1a2a4a);
   padding: 2rem;
   text-align: center;
 }
