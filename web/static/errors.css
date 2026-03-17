@@ -16,7 +16,7 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.1);
 }
 
 @keyframes slideUp {
@@ -32,7 +32,7 @@
 
 .error-stripe {
   width: 100%;
-  background: linear-gradient(135deg, #c0152a, #e11d62);
+  background: linear-gradient(135deg, var(--navy), #1a2a4a); /* Use your navy for consistency */
   padding: 2rem;
   text-align: center;
 }
@@ -64,16 +64,17 @@
   max-width: 320px;
   border-radius: 12px;
   overflow: hidden;
-  border: 1px solid rgba(192, 21, 42, 0.2);
-  box-shadow:
-    0 10px 30px rgba(192, 21, 42, 0.15),
-    0 0 15px rgba(192, 21, 42, 0.05);
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
   line-height: 0;
-  transition: transform 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .error-gif-container:hover {
-  transform: scale(1.02);
+  transform: scale(1.03) rotate(1deg);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
 }
 
 .error-gif {
@@ -83,47 +84,37 @@
 }
 
 .error-desc {
-  font-size: 1.35rem;
+  font-size: 1.25rem;
   color: var(--navy);
-  line-height: 1.4;
+  line-height: 1.6;
   margin: 0;
-  font-weight: 400;
+  font-weight: 500;
   width: 100%;
-  max-width: 650px;
 }
 
 .btn-home {
   display: inline-block;
-  background-color: #c0152a;
+  background-color: var(--navy);
   color: var(--white);
   text-decoration: none;
-  padding: 0.9rem 2.2rem;
-  border-radius: 10px;
+  padding: 1rem 2.5rem;
+  border-radius: 12px;
   font-size: 1rem;
-  font-weight: 600;
-  transition: all 0.2s ease;
+  font-weight: 700;
+  transition: all 0.3s ease;
 }
 
 .btn-home:hover {
-  background-color: #a01020;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(192, 21, 42, 0.2);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 128, 0.2);
+  filter: brightness(1.1);
 }
 
 @media (max-width: 768px) {
-  .error-page {
-    padding: 1rem;
-  }
-  .error-stripe {
-    padding: 1.5rem;
-  }
-  .error-code {
-    font-size: 2rem;
-  }
-  .error-gif-container {
-    max-width: 280px;
+  .error-card {
+    max-width: 100%;
   }
   .error-desc {
-    font-size: 1.15rem;
+    font-size: 1.1rem;
   }
 }

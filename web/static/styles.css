@@ -2,7 +2,7 @@
    Global Components & Layout
    ========================================= */
 .container {
-  padding: 2rem 3rem 1rem;
+  padding: 3rem 3rem;
   flex: 1;
 }
 
@@ -10,8 +10,9 @@
   display: flex;
   align-items: center;
   gap: 1rem;
-  margin-bottom: 1.25rem;
+  margin-bottom: 2rem;
   width: 100%;
+  animation: fadeInDown 0.6s ease-out;
 }
 
 .section-header::before,
@@ -34,7 +35,7 @@
 }
 
 /* =========================================
-   Home Page & Post Feed
+   Cards & Feed
    ========================================= */
 .card {
   background: var(--white);
@@ -98,6 +99,9 @@
   position: relative;
 }
 
+/* =========================================
+   Meta & Navigation Items
+   ========================================= */
 .post-meta {
   font-size: 0.75rem;
   color: var(--text-muted);
@@ -138,7 +142,7 @@
 }
 
 /* =========================================
-   Post Page Specifics (Strict Isolation)
+   Post Detail & Comments
    ========================================= */
 .post-detail-section {
   padding-bottom: 2rem;
@@ -187,6 +191,9 @@
   margin: 0.75rem 0 !important;
 }
 
+/* =========================================
+   Voting System
+   ========================================= */
 .vote-group {
   display: flex;
   gap: 0.75rem;
@@ -251,7 +258,7 @@
 }
 
 /* =========================================
-   Filter Bar Components
+   Filter Bar (Restored Core Layout)
    ========================================= */
 .filter-wrapper {
   padding: 2rem 2rem 0 2rem;
@@ -322,10 +329,6 @@
   cursor: pointer;
 }
 
-.btn-filter:hover {
-  background-color: var(--navy-hover);
-}
-
 .btn-filter-reset {
   background-color: #e8eaf6;
   color: var(--navy);
@@ -337,31 +340,43 @@
 }
 
 /* =========================================
-   Forms (Login, Register, Create Post)
+   Create Post Page Components
    ========================================= */
 .form-card {
   background-color: var(--white);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 3rem;
+  padding: 2.5rem 3rem;
   max-width: 680px;
   width: 90%;
-  margin: 5rem auto;
+  margin: 0 auto 5rem;
   flex: 1;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  animation: fadeInUp 0.7s ease-out;
 }
 
-.form-title {
-  font-size: 1.75rem;
+.post-creation-card {
+  max-width: 800px;
+}
+
+.card-internal-header {
+  text-align: center;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1.5rem;
+}
+
+.internal-title {
+  font-size: 1.4rem;
   font-weight: 700;
-  margin-bottom: 0.25rem;
-  text-align: center;
+  color: var(--navy);
+  margin: 0;
 }
 
-.form-subtitle {
+.internal-subtitle {
+  font-size: 0.9rem;
   color: var(--text-muted);
-  font-size: 1rem;
-  margin-bottom: 1.75rem;
-  text-align: center;
+  margin: 0.25rem 0 0;
 }
 
 .form-group {
@@ -372,8 +387,23 @@
   font-size: 0.875rem;
   margin-bottom: 0.5rem;
   display: block;
+  font-weight: 600;
+  color: var(--navy);
 }
 
+.label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.word-count-hint {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* Updated Inputs with Interactions */
 .form-group input,
 .form-group textarea {
   width: 100%;
@@ -381,30 +411,115 @@
   border: 1px solid var(--border);
   border-radius: var(--radius);
   font-size: 1rem;
+  background: #fafbfc;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .form-group textarea {
-  min-height: 150px;
+  font-size: 0.9rem;
+  min-height: 100px;
   resize: vertical;
 }
 
-.form-group:has(input[type='checkbox']) {
+/* Interaction: Moves up slightly and glows on focus */
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--navy);
+  outline: none;
+  background: #fff;
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(0, 51, 102, 0.08);
+}
+
+.category-selection-section {
+  margin-bottom: 2rem;
+}
+
+.category-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 0.75rem;
+}
+
+.category-checkbox-item {
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.2s ease;
+}
+
+.category-checkbox-item:active {
+  transform: scale(0.95);
+}
+
+.category-checkbox-item input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.category-box {
+  display: block;
+  padding: 0.6rem 1rem;
+  text-align: center;
+  background: #f0f2f5;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: all 0.2s;
+}
+
+.category-checkbox-item:hover .category-box {
+  background: #e4e6e9;
+  border-color: var(--navy);
+}
+
+.category-checkbox-item input:checked + .category-box {
+  background: var(--navy);
+  color: white;
+  border-color: var(--navy);
+  animation: pop 0.3s ease;
+}
+
+.form-actions-centered {
   display: flex;
-  flex-direction: row-reverse;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 1rem;
+  justify-content: center;
+  margin-top: 2rem;
 }
 
-.form-card .btn-primary {
-  padding: 0.75rem;
-  font-size: 1rem;
-  width: 100%;
+/* Updated Submit Button with Float Effect */
+.btn-submit-post {
+  padding: 1rem 3rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  width: auto;
+  border-radius: 12px;
+  background-color: var(--navy);
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
-/* =========================================
-   Post Interaction (Likes/Dislikes)
-   ========================================= */
+.btn-submit-post:hover {
+  transform: translateY(-5px) scale(1.02);
+  background-color: var(--navy-hover);
+  box-shadow: 0 10px 20px rgba(0, 51, 102, 0.15);
+}
+
+.btn-submit-post:active {
+  transform: translateY(-2px) scale(0.98);
+}
+
 .like-bar {
   display: flex;
   align-items: center;
@@ -415,4 +530,41 @@
 .like-count {
   font-size: 0.8rem;
   color: var(--text-muted);
+}
+
+/* =========================================
+   Animations
+   ========================================= */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
 }
