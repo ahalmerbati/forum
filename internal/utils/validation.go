@@ -95,11 +95,11 @@ func ValidatePost(title, content string) error {
 	}
 
 	if len(t) > 50 {
-		return fmt.Errorf("title length is %d: title cannot exceed 40 characters", len(t))
+		return fmt.Errorf("title length is %d: title cannot exceed 50 characters", len(t))
 	}
 
 	if len(c) > 400 {
-		return fmt.Errorf("content length is %d: content cannot exceed 200 characters", len(c))
+		return fmt.Errorf("content length is %d: content cannot exceed 400 characters", len(c))
 	}
 	return nil
 }
