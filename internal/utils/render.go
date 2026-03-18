@@ -45,7 +45,7 @@ func InitTemplates() error {
 			return fmt.Errorf("failed to parse %s: %v", name, err)
 		}
 
-		templateCache[name] = t
+		templateCache[filepath.ToSlash(name)] = t
 	}
 
 	return nil
@@ -53,7 +53,7 @@ func InitTemplates() error {
 
 // RenderTemplate retrieves a pre-parsed template from the cache and executes it with the provided data
 func RenderTemplate(w http.ResponseWriter, templateName string, data any) {
-	t, ok := templateCache[templateName]
+	t, ok := templateCache[filepath.ToSlash(templateName)]
 	if !ok {
 		log.Printf("Template %s not found in cache", templateName)
 		renderFallbackError(w, http.StatusInternalServerError)
