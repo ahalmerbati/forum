@@ -6,8 +6,3 @@ type Category struct {
 	CategoryType string
 }
 
-// PostCategory represents the many-to-many relationship between a post and a category
-type PostCategory struct {
-	PostID     int
-	CategoryID int
-}
