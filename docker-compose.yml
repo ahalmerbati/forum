@@ -1,0 +1,13 @@
+services:   # to define containers
+  forum:     # sets the name of service which docker creates a container fromi 
+    build: .   # builds the image from the dockerfile in the current folder
+    ports:
+      - "8080:8080"  # 8080(pcport) : 8080(containerport)
+                # when u open the website browser uses port 8080 on ur pc
+                # docker forwards that traffic into the container
+                # on the port 8080
+    volumes:
+      - ./data:/app/data  # connects your local ./data folder (with forum.db inside) 
+                          # to /app/data inside the container
+                    # and if anything is written there by an app it is stored
+                    # on your pc and not only on the docker
