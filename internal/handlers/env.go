@@ -12,3 +12,4 @@ type Env struct {
 
 // AuthenticatedHandler defines a function signature for handlers that require a validated user ID
 type AuthenticatedHandler func(w http.ResponseWriter, r *http.Request, userID int)
+

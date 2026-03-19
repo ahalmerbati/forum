@@ -5,4 +5,3 @@ type Category struct {
 	ID           int
 	CategoryType string
 }
-
